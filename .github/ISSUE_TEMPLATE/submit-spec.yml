@@ -1,0 +1,37 @@
+name: 提交 / 补充 UI 设计规范
+description: 投稿一条新的前端 UI 工程规范，或对现有规范补充真实项目踩坑案例
+title: "[规范投稿] "
+labels: ["community", "spec"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        感谢参与 **[aidevlib/aidevlib](https://github.com/aidevlib/aidevlib)** 纯文字开源知识仓共建！你的规范经审核合入后将按 CC-BY-4.0 开源共享，并同步到 [aidevlib.dev](https://aidevlib.dev) 在条目底部与贡献者墙永久署名你的 GitHub 账号。
+  - type: input
+    id: title
+    attributes:
+      label: 规范标题（或关联条目 ID）
+      placeholder: 例如：表格固定列阴影防遮挡规范 / 或补充 anti-nesting
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: 痛点场景与常见反例
+      description: 说明 AI 或人工开发在什么场景下容易踩坑，以及反例造成的具体视觉/交互问题
+      placeholder: 当横向滚动表格同时开启 sticky 首列时...
+    validations:
+      required: true
+  - type: textarea
+    id: rule
+    attributes:
+      label: 推荐工程规范与可量化参数
+      description: 给出明确可执行的 Tailwind / CSS 约束与量化红线
+      placeholder: 使用 ... 代替 ...，并满足 ...
+    validations:
+      required: true
+  - type: textarea
+    id: prompt
+    attributes:
+      label: 可直接复制给 AI 的提示词（可选）
+      description: 精炼成一段 AI 编码工具可直接执行的约束指令

@@ -1,0 +1,30 @@
+# 动效、交互与界面三维表达词典（共 26 项）
+
+| 维度 | 模糊口语 | 专业术语 | 可量化参数 | 标准提示词句式 |
+| --- | --- | --- | --- | --- |
+| motion | “点起来跟手、有反馈” | 即时按压微反馈（Micro Feedback） | 120ms · ease(0.2, 0, 0, 1) · active:scale-[0.98] | 高频点击控件采用 120ms 即时按压微反馈，仅过渡 transform 与 background-color，按下提供 scale(0.98) 轻按压反馈。 |
+| motion | “滑出来丝滑自然、不要生硬” | 快入缓出（Decelerated Ease-Out） | 220ms · cubic-bezier(0.22, 1, 0.36, 1) · 退场 (0.4, 0, 1, 1) | 面板与浮层入场采用 220ms 快入缓出 cubic-bezier(0.22, 1, 0.36, 1)，退场采用干脆退出曲线，避免匀速 linear 与缓慢起步 ease-in。 |
+| motion | “连点的时候别卡顿错乱” | 可中途打断与速度继承（Interruptible Spring） | stiffness 380~520 · damping 32~36 · 零状态锁 | 动画全程可中途反向打断，使用临界阻尼偏高的物理弹簧（stiffness 380, damping 32），禁止用 setTimeout 硬控动画状态锁。 |
+| motion | “折叠展开顺滑不跳一下” | Grid 轨道高度插值（0fr -> 1fr） | grid-template-rows: 0fr -> 1fr · 220ms | 折叠展开区使用 CSS Grid 的 grid-template-rows 从 0fr 过渡到 1fr（220ms），严禁写死 max-height 导致收起死区。 |
+| motion | “性能好一点，不要掉帧” | 合成层属性约束（Compositor-Only） | 仅 transform / opacity / clip-path · 禁 transition-all | 严禁使用 transition-all，所有动画仅驱动 transform、opacity 或 clip-path 等 GPU 合成层属性，禁止直接动画 width/top/margin。 |
+| motion | “数字变化的时候别左右晃” | 等宽数字排版（Tabular Numerals） | font-variant-numeric: tabular-nums | 所有计时器、进度百分比、列表计数与指标数值必须启用 tabular-nums，避免数值变动引发宽度抖动。 |
+| motion | “照顾不喜欢动画的用户” | 无障碍动效降级（Reduced Motion） | @media (prefers-reduced-motion: reduce) | 全局响应 prefers-reduced-motion: reduce，将位移与缩放收敛至 0.01ms，同时保留清晰的状态色与文案切换。 |
+| interaction | “切换数据别闪一下变白，也别感觉卡住没切” | 定高容器 + 异步分层反馈（Zero-Jitter Async） | 定高 + 缓存 0ms / 同构 keepPreviousData+1.5px 细线 / 异构 150ms 等高骨架 | 动态列表容器定高内部滚动：命中缓存 0ms 瞬切；同构筛选用 keepPreviousData 配顶部 1.5px 流动细线与 opacity-65；异构冷加载超 150ms 展示等高骨架行并用 AbortController 防竞态覆盖。 |
+| interaction | “别老弹弹窗打断我干活” | 非模态就地交互（In-Place / Non-Blocking） | 锚定 Popover / 右侧 Sheet / 就地 7% 语义淡底色 | 轻量选择用锚定 Popover 替代全屏 Modal，行内保存成功用无边框 7% 语义淡底色 1.5s 淡出，禁止原生 window.prompt。 |
+| interaction | “选项切换做得像专业软件” | 一体式分段控制器（Segmented Control） | 2~5 项用 Segmented / Tabs，6 项以上用 Select | 互斥模式与视图切换使用相连的分段控制器或 Tabs（带共享滑块），超过 6 项改用带分组的 Select，禁止成排独立带边框按钮。 |
+| interaction | “键盘操作和聚焦效果要规范” | 外置聚焦环防裁切（Focus Ring Safe Area） | 滚动/裁切容器加 p-1 -m-1（>=4px 缓冲） | 位于 overflow-auto/hidden 容器内紧贴边缘的输入框与按钮，必须给父容器加 p-1 -m-1 保护 3px 外置 focus-ring 不被裁切。 |
+| interaction | “列表按钮太多太乱了” | 次要操作按需渐显（Progressive Disclosure） | hover / focus-within 渐显辅助操作栏 | 列表行的次要辅助按钮默认隐藏，在 hover 与 focus-within 时 120ms 渐显，仅当前主焦点项常驻，减少整屏重复图标噪音。 |
+| interaction | “危险操作别让人误点” | 高危操作长按防误触（Hold-to-Confirm） | 高频路径一键完成 · 高危操作长按防误触或二次确认 | 高频正向操作一键触发并支持撤销，删除、重置等不可逆高危操作采用长按防误触或明确后果说明的二次确认。 |
+| interaction | “支持快捷搜索直达” | 命令面板（⌘K Command Palette） | cmdk + 固定高度 + 键盘 ↑↓ 回车直达 | 提供全局 ⌘K / Ctrl+K 命令面板，打开自动聚焦输入框，支持分组检索、键盘上下导航与回车直达。 |
+| interaction | “给后台加个顶部多页签栏方便来回切换表单” | 无页签导航 + 微信式钉缩保活坞（Tabless + Pin-Dock） | 0px 顶栏历史标签 · ⌘K 最近 6~8 条 · Pin-Dock 1~3 直出/4~8 堆叠 · WAAPI 280ms/240ms · React 19 <Activity> | 禁止堆叠顶部历史多页签栏：将低频历史回溯交由 0px 占位的 ⌘K 零输入最近访问，高频打断保活采用微信式「钉缩（Pin-Dock）」+ React 19 <Activity> 扁平池（还原即从 Dock 消失维持物理唯一、纯 GPU WAAPI 280ms 展开 / 240ms 缩回，表单脏态离开全路径弹出「确定关闭放弃 / 留在此页 / 📌 钉缩保留并离开」三键逃生舱），多屏对比交由洁净 URL 与浏览器原生 ⌘+Click 多开。 |
+| interaction | “长表单太长了加个目录，点提交别只弹一句请完善必填项” | 长表单目录导航与校验联动（Form Outline & Validation Triage） | ≥3 区块且 ≥1.5× 视口触发 · 双栏 0px 横向吸顶 / 单卡 ≥1280px 竖向 · 一次全量标红 · 顶留 24~32px 聚焦 · 480ms 滚动锁 | 为 ≥3 区块且高度 ≥1.5× 视口的长表单提供自适应双形态目录（已有右侧汇总栏的双栏录单用页头下 <ScrollArea> 外横向吸顶条 0px 挤压；无侧栏 7~12 区块单主卡 ≥1280px 用侧边无框竖向目录），严禁左侧指示竖条与套卡片；初进不标红、失焦仅字段级轻提示、提交时按 DOM 顺序一次性全量校验同步标红全部出错区块并平滑滚至首错（顶留 24~32px 避让吸顶栏与 3px focus ring）自动 focus({ preventScroll: true })，配「N 处待补 · 下一处 ↓」实时清零，Radix ScrollArea viewportRef 绑定 IntersectionObserver root、触底激活末项兜底与 480ms / scrollend 滚动锁。 |
+| ui | “界面干净、不要乱套盒子” | 反嵌套单层容器纪律（Flat Max-Depth 1） | 嵌套深度 <= 1 · 单屏主卡片 <= 6 · 1px 细线分层 | 严格执行反嵌套规范：容器深度不超过 1 层，Dialog/Sheet/Card 内不套子卡片，内部用 8/16/24px 间距、字阶、1px 细线与整区淡底色分层。 |
+| ui | “不要一看就像 AI 生成的网站” | 去冗余装饰与克制视觉（Zero Ornamental Chrome） | 零眉标 eyebrow · 零装饰胶囊 · 零 01/02 假编号 · 非暗黑紫光 | 章节直接以 H1/H2 开篇，严禁前置大写 eyebrow、严禁非交互式装饰徽章/胶囊、严禁 01/02 装饰编号与闪烁 LIVE 圆点，避开暗黑霓虹紫光套路。 |
+| ui | “排版规整高级、层次清楚” | 3 档正文字阶与 2 字体纪律 | 13px / 15px / 22px · 最多 2 字体 · 正文 <= 65ch | 全站最多 2 套字体，正文严格锁定 3 档字号（13/15/22px），段落与列表统一 15px，子标题靠字重与色阶区分，正文宽度不超过 65ch。 |
+| ui | “各模块对齐工整” | 16px 统一内部参考线对齐 | 卡片内边距 px-4 对齐标题、正文、表单与表格首列 | 对齐卡片内部内容而非仅对齐外框：标题、正文、表单输入框左缘与表格首列统一落在 16px（px-4）垂直参考线上，头底内边距对称。 |
+| ui | “选中项柔和耐看” | 无边框浅底选中态 | rounded-md bg-accent font-medium · 禁左侧竖条 | 所有侧栏、目录树和列表选中态采用无边框圆角浅底填充（rounded-md bg-accent），严禁左侧指示竖条或外圈描边。 |
+| ui | “首页别像烂大街的模板” | 居中大标题首屏 + 可交互预览窗 | y=0 贴顶无框导航 · H1 宽 80% · 副文 <= 25 字 · 单 CTA | 首页抛弃左文右图 50/50 模板，采用无框贴顶导航 + 居中大尺度 H1 + 25 字内单句说明 + 唯一主按钮，首屏直接呈现宽幅真实交互舞台。 |
+| ui | “暗色模式也要好看清晰” | 语义令牌双主题（Semantic Token Dual-Theme） | WCAG AA >= 4.5:1 · 轻盈阴影 · 禁硬编码 slate-950 | 所有色彩严格通过语义 CSS 变量（--background / --surface / --foreground / --muted-foreground / --border）管理，正文对比度 >= 4.5:1，禁止业务代码写死色值。 |
+| ui | “弹窗大小统一、滚动别出缝别裁切” | 弹窗四档令牌与三段式 Flex 结构（Dialog Spec） | sm 480 / md 640 / lg 800 / xl 1024 · DialogBody flex-auto min-h-0 · 无外层 overflow-hidden | 弹窗禁止手写宽高，仅选 sm/md/lg/xl 与 auto/fixed 令牌；外壳禁加 overflow-hidden，强制采用 DialogHeader（pb-3 pr-11）+ 唯一滚动区 DialogBody（flex-auto min-h-0 pt-1）+ 不透明通栏 DialogFooter（color-mix），短表单不得出现滚动条。 |
+| ui | “整页与弹窗滚动条别切开顶栏页脚，也别留白槽或套双滚动条” | 全悬浮 0px 占位滚动条体系（ViewportScrollbar + ScrollArea） | 根页 <ViewportScrollbar /> · 局部 <ScrollArea> · 原生表 .dx-scrollbar · 分段栏 no-scrollbar + sm:overflow-visible | 全局页面在 @media (any-pointer: fine) 隐藏 html 原生经典白轨并挂载 fixed 0px 悬浮 <ViewportScrollbar />（避让顶栏、900ms 自动淡出、支持拖拽，绝不劫持 window 滚动）；弹窗与侧栏统一用 Radix <ScrollArea> 实现 0px 内容内侧悬浮胶囊；原生表格与虚拟列表挂局部 .dx-scrollbar（Firefox 隔离在 @supports 内）；分段栏与选项卡必须配 globals.css 定义的 .no-scrollbar 与桌面端 sm:overflow-visible（宽栏用 lg:），严禁全局 *::-webkit-scrollbar、双轨嵌套与亚像素幽灵横滚条。 |
+| ui | “卡片或浅底容器里明明写了 flex justify-between，左右两块怎么变成上下两行还悬空居中了” | 封装容器隐式 flex-col 防轴反转（Explicit flex-row Override） | flex (display) ≠ flex-col (flex-direction) · 必显式写 flex-row 或传 direction="row" | 在默认内置 flex flex-col 的封装容器（DxInsetBlock / Card / DxPageCard 等）上排布横向工具条时，必须显式传 direction="row" 或在 className 中明确写出 flex-row（因 tailwind-merge 中 flex 属 display 组、flex-col 属 flex-direction 组互不冲突，裸写 flex items-center justify-between 会残留 flex-col 导致主轴反转、justify-between 失效且 items-center 翻转为水平居中）；封装通用浅底容器优先暴露 direction?: "col" | "row" prop 从源头消除隐式方向污染。 |

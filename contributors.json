@@ -1,0 +1,16 @@
+{
+  "repo": "aidevlib/aidevlib",
+  "updatedAt": "2026-12-07",
+  "totalMergedIssues": 0,
+  "contributors": [
+    {
+      "github": "aidevlib",
+      "name": "AIDevLib",
+      "role": "发起与维护 · 初始规范 / 动效 / 提示词 / 技能沉淀",
+      "contributions": 77,
+      "highlight": "开源沉淀 10 项 UI 规范、35 组动效参数、26 条提示词词典与 6 份 Agent Skills",
+      "kind": "spec"
+    }
+  ],
+  "entryContributors": {}
+}

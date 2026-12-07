@@ -1,0 +1,42 @@
+{
+  "casesCount": 6,
+  "vocabularyCount": 26,
+  "cases": [
+    {
+      "id": "drawer-motion",
+      "category": "动效",
+      "title": "如何正确说出「抽屉/浮层动画」",
+      "file": "prompts/cases/drawer-motion.md"
+    },
+    {
+      "id": "dashboard-ui",
+      "category": "界面",
+      "title": "如何正确说出「高级克制的数据面板」",
+      "file": "prompts/cases/dashboard-ui.md"
+    },
+    {
+      "id": "async-switch",
+      "category": "交互",
+      "title": "如何正确说出「列表切换别卡顿闪烁」",
+      "file": "prompts/cases/async-switch.md"
+    },
+    {
+      "id": "inline-feedback",
+      "category": "交互",
+      "title": "如何正确说出「操作反馈不打扰人」",
+      "file": "prompts/cases/inline-feedback.md"
+    },
+    {
+      "id": "sidebar-selection",
+      "category": "界面",
+      "title": "如何正确说出「侧栏与目录树选中态」",
+      "file": "prompts/cases/sidebar-selection.md"
+    },
+    {
+      "id": "hero-layout",
+      "category": "界面",
+      "title": "如何正确说出「现代化产品官网首屏」",
+      "file": "prompts/cases/hero-layout.md"
+    }
+  ]
+}

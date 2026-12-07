@@ -1,0 +1,38 @@
+name: 提交 / 补充设计提示词
+description: 分享一条「模糊口语 -> 精准工程提示词」对照案例或三维词典词条
+title: "[提示词投稿] "
+labels: ["community", "prompt"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        欢迎向 **[aidevlib/aidevlib](https://github.com/aidevlib/aidevlib)** 贡献设计提示词：把“高级一点、丝滑一点”翻译成 AI 可稳定执行的工程语言！审核合入后按 CC-BY-4.0 共享并同步署名上线。
+  - type: dropdown
+    id: domain
+    attributes:
+      label: 所属维度
+      options:
+        - 动效（motion）
+        - 交互（interaction）
+        - 界面（ui）
+    validations:
+      required: true
+  - type: input
+    id: vague
+    attributes:
+      label: 常见模糊口语说法
+      placeholder: 例如：把这个列表做得更有呼吸感、不那么拥挤
+    validations:
+      required: true
+  - type: textarea
+    id: precise
+    attributes:
+      label: 对应的专业术语与精准工程提示词
+      description: 包含明确参数、空间约束或反面禁令
+      placeholder: 行高锁定 44px，采用 1px divide-y 细线替代独立卡片...
+    validations:
+      required: true
+  - type: textarea
+    id: reason
+    attributes:
+      label: 为什么模糊说法容易让 AI 翻车（可选）

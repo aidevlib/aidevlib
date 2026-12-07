@@ -1,0 +1,53 @@
+{
+  "count": 6,
+  "items": [
+    {
+      "id": "ui-anti-nesting-review",
+      "name": "ui-anti-nesting-review",
+      "title": "前端 UI 反嵌套与对齐检查门",
+      "category": "UI 与动效",
+      "summary": "自动扫描页面中的多层套框、非标选中态、聚焦环裁切与动态列表抖动，并按三条标准改法拆平。",
+      "file": "skills/ui-anti-nesting-review/SKILL.md"
+    },
+    {
+      "id": "ux-motion-calibration",
+      "name": "ux-motion-calibration",
+      "title": "交互动效场景与可打断审查",
+      "category": "UI 与动效",
+      "summary": "为微交互、抽屉、弹窗、折叠与列表重排匹配标准节奏 Token，清除 transition-all 与阻塞式动画锁。",
+      "file": "skills/ux-motion-calibration/SKILL.md"
+    },
+    {
+      "id": "design-prompt-engineering",
+      "name": "design-prompt-engineering",
+      "title": "动效、交互与界面设计提示词编排",
+      "category": "提示词工程",
+      "summary": "将“高级一点、丝滑一点”等模糊形容词翻译为 AI 可稳定执行的空间构图、物理参数与反面禁令。",
+      "file": "skills/design-prompt-engineering/SKILL.md"
+    },
+    {
+      "id": "dx-form-schema-modeling",
+      "name": "dx-form-schema-modeling",
+      "title": "自定义表单 Schema 与联动建模",
+      "category": "表单与流程",
+      "summary": "基于 @daxiangme/form-core 与 @daxiangme/form-react 规范设计字段模型、子表明细、只读权限与校验映射。",
+      "file": "skills/dx-form-schema-modeling/SKILL.md"
+    },
+    {
+      "id": "bpmn-nova-workflow-modeling",
+      "name": "bpmn-nova-workflow-modeling",
+      "title": "BPMN Nova 流程建模与审批轨迹接入",
+      "category": "表单与流程",
+      "summary": "规范生成兼容 Flowable / Activiti 的 BPMN 2.0 XML，组装 ProcessInstanceSnapshot 并与表单节点联动。",
+      "file": "skills/bpmn-nova-workflow-modeling/SKILL.md"
+    },
+    {
+      "id": "spec-driven-planning",
+      "name": "spec-driven-planning",
+      "title": "Spec 驱动研发规划与 AI 协同交付",
+      "category": "研发规划",
+      "summary": "先沉淀单一真相源规范（UI/动效/Schema 契约），再让多 Agent 并行实现并按检查门真机验收。",
+      "file": "skills/spec-driven-planning/SKILL.md"
+    }
+  ]
+}

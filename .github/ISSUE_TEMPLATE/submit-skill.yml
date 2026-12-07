@@ -1,0 +1,30 @@
+name: 提交 / 补充 Agent Skill（SKILL.md）
+description: 投稿一份可直接复制给 AI 编码代理执行的 SKILL.md 工程技能
+title: "[技能投稿] "
+labels: ["community", "skill"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        感谢向 **[aidevlib/aidevlib](https://github.com/aidevlib/aidevlib)** 分享可复用的 AI 工程技能！审核合入后将按 CC-BY-4.0 共享并收录到 [aidevlib.dev/skills](https://aidevlib.dev/skills) 永久署名你的 GitHub 账号。
+  - type: input
+    id: name
+    attributes:
+      label: 技能名称（kebab-case）与中文标题
+      placeholder: 例如：a11y-keyboard-audit / 键盘无障碍与焦点环审查
+    validations:
+      required: true
+  - type: textarea
+    id: summary
+    attributes:
+      label: 触发场景与核心红线
+      placeholder: 什么时候应该触发这份技能？它守住哪 3 到 4 条硬性红线？
+    validations:
+      required: true
+  - type: textarea
+    id: markdown
+    attributes:
+      label: 完整 SKILL.md 内容
+      description: 请粘贴含 frontmatter（name / description）与具体执行步骤的 Markdown
+    validations:
+      required: true

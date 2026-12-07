@@ -1,0 +1,47 @@
+name: 提交 / 补充交互动效参数
+description: 分享一组克制、物理手感优秀的交互动效参数、打断规则或正反例
+title: "[动效投稿] "
+labels: ["community", "motion"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        感谢向 **[aidevlib/aidevlib](https://github.com/aidevlib/aidevlib)** 分享优质交互动效实践！审核合入后将按 CC-BY-4.0 共享并同步至 [aidevlib.dev/motion](https://aidevlib.dev/motion) 永久展示你的 GitHub 署名。
+  - type: input
+    id: title
+    attributes:
+      label: 动效名称与英文名
+      placeholder: 例如：弹性悬浮工具提示（Spring Tooltip）
+    validations:
+      required: true
+  - type: dropdown
+    id: category
+    attributes:
+      label: 所属交互分类
+      options:
+        - 鼠标交互
+        - 原位形变
+        - 微交互反馈
+        - 浮层与手势
+        - 列表与滚动
+        - 文字与光影
+    validations:
+      required: true
+  - type: textarea
+    id: physics
+    attributes:
+      label: 时长、缓动曲线 / 弹簧参数与驱动属性
+      placeholder: 例如：180ms / stiffness 420, damping 32 / 仅驱动 transform 与 opacity
+    validations:
+      required: true
+  - type: textarea
+    id: usage
+    attributes:
+      label: 适用场景、禁用边界与可打断说明
+      placeholder: 适合什么交互？什么时候绝不能用？快速连点或 prefers-reduced-motion 如何表现？
+    validations:
+      required: true
+  - type: textarea
+    id: prompt
+    attributes:
+      label: AI 复现提示词或核心代码片段（可选）

@@ -1,0 +1,285 @@
+{
+  "count": 35,
+  "items": [
+    {
+      "id": "magnetic-button",
+      "title": "磁吸按钮",
+      "enTitle": "Magnetic Pull",
+      "category": "鼠标交互",
+      "duration": "Snappy Spring (stiffness 320 / damping 24)",
+      "file": "motion/magnetic-button.md"
+    },
+    {
+      "id": "spotlight-hover",
+      "title": "聚光探照灯",
+      "enTitle": "Cursor Spotlight",
+      "category": "鼠标交互",
+      "duration": "120ms 淡入淡出 + 实时指针跟随",
+      "file": "motion/spotlight-hover.md"
+    },
+    {
+      "id": "tilt-depth",
+      "title": "3D 视差倾角",
+      "enTitle": "Pointer 3D Tilt",
+      "category": "鼠标交互",
+      "duration": "Layout Spring (stiffness 260 / damping 26)",
+      "file": "motion/tilt-depth.md"
+    },
+    {
+      "id": "dock-magnify",
+      "title": "程序坞波浪放大",
+      "enTitle": "Cursor Dock",
+      "category": "鼠标交互",
+      "duration": "Snappy Spring (stiffness 420 / damping 28)",
+      "file": "motion/dock-magnify.md"
+    },
+    {
+      "id": "in-place-expand",
+      "title": "卡片原位展开",
+      "enTitle": "In-Place Morph",
+      "category": "原位形变",
+      "duration": "Layout Spring (stiffness 380 / damping 32)",
+      "file": "motion/in-place-expand.md"
+    },
+    {
+      "id": "theme-reveal",
+      "title": "主题扩散切换",
+      "enTitle": "Circular Theme Switch",
+      "category": "原位形变",
+      "duration": "300ms (--duration-page)",
+      "file": "motion/theme-reveal.md"
+    },
+    {
+      "id": "anchored-popover",
+      "title": "锚点气泡弹出",
+      "enTitle": "Anchored Popover",
+      "category": "原位形变",
+      "duration": "180ms (入场 180ms / 退场 130ms)",
+      "file": "motion/anchored-popover.md"
+    },
+    {
+      "id": "accordion-grid",
+      "title": "折叠面板平滑展开",
+      "enTitle": "Grid 0fr -> 1fr",
+      "category": "原位形变",
+      "duration": "220ms (--duration-surface)",
+      "file": "motion/accordion-grid.md"
+    },
+    {
+      "id": "segmented-glide",
+      "title": "分段滑块切换",
+      "enTitle": "Shared Pill Glide",
+      "category": "原位形变",
+      "duration": "Snappy Spring (stiffness 520 / damping 36)",
+      "file": "motion/segmented-glide.md"
+    },
+    {
+      "id": "press-feedback",
+      "title": "按钮按压与状态形变",
+      "enTitle": "Tactile Morph",
+      "category": "微交互反馈",
+      "duration": "120ms (--duration-micro)",
+      "file": "motion/press-feedback.md"
+    },
+    {
+      "id": "hold-to-confirm",
+      "title": "长按蓄力确认",
+      "enTitle": "Hold-to-Confirm",
+      "category": "微交互反馈",
+      "duration": "按住 900~1200ms 充能 / 松手 180ms 弹回",
+      "file": "motion/hold-to-confirm.md"
+    },
+    {
+      "id": "rolling-number",
+      "title": "数字平滑滚动",
+      "enTitle": "Rolling Counter",
+      "category": "微交互反馈",
+      "duration": "Snappy Spring (stiffness 460 / damping 34)",
+      "file": "motion/rolling-number.md"
+    },
+    {
+      "id": "inline-wash",
+      "title": "行内操作柔色反馈",
+      "enTitle": "In-Place Wash",
+      "category": "微交互反馈",
+      "duration": "入场 120ms / 成功态 1.5s 后 500ms 淡出",
+      "file": "motion/inline-wash.md"
+    },
+    {
+      "id": "drawer-sheet",
+      "title": "景深侧滑抽屉",
+      "enTitle": "Depth Sheet",
+      "category": "浮层与手势",
+      "duration": "220ms (--duration-surface)",
+      "file": "motion/drawer-sheet.md"
+    },
+    {
+      "id": "modal-dialog",
+      "title": "弹窗克制入场",
+      "enTitle": "Spotlight Dialog",
+      "category": "浮层与手势",
+      "duration": "220ms (--duration-surface)",
+      "file": "motion/modal-dialog.md"
+    },
+    {
+      "id": "toast-stack",
+      "title": "堆叠通知展开",
+      "enTitle": "Stacked Toast Deck",
+      "category": "浮层与手势",
+      "duration": "Layout Spring (stiffness 380 / damping 32)",
+      "file": "motion/toast-stack.md"
+    },
+    {
+      "id": "swipe-dismiss",
+      "title": "拖拽与甩滑消散",
+      "enTitle": "Swipe Dismiss",
+      "category": "浮层与手势",
+      "duration": "Snappy Spring + 速度阈值判定",
+      "file": "motion/swipe-dismiss.md"
+    },
+    {
+      "id": "drag-reorder",
+      "title": "拖拽排序与吸附",
+      "enTitle": "Drag Reorder",
+      "category": "列表与滚动",
+      "duration": "Layout Spring (stiffness 380 / damping 32)",
+      "file": "motion/drag-reorder.md"
+    },
+    {
+      "id": "list-reorder",
+      "title": "列表筛选与重排",
+      "enTitle": "FLIP Layout",
+      "category": "列表与滚动",
+      "duration": "Layout Spring (stiffness 380 / damping 32)",
+      "file": "motion/list-reorder.md"
+    },
+    {
+      "id": "async-zero-jitter",
+      "title": "异步切换零抖动",
+      "enTitle": "Zero-Jitter Async",
+      "category": "列表与滚动",
+      "duration": "0ms 缓存瞬切 / 150ms 防闪阈值 / 140ms 微淡入",
+      "file": "motion/async-zero-jitter.md"
+    },
+    {
+      "id": "parallax-scroll",
+      "title": "滚动跟随与吸顶收缩",
+      "enTitle": "Scroll-Linked",
+      "category": "列表与滚动",
+      "duration": "1:1 滚动进度映射 (Scroll-Driven)",
+      "file": "motion/parallax-scroll.md"
+    },
+    {
+      "id": "direction-aware-nav",
+      "title": "方向感知导航菜单",
+      "enTitle": "Direction-Aware Nav",
+      "category": "鼠标交互",
+      "duration": "Layout Spring (stiffness 380 / damping 32)",
+      "file": "motion/direction-aware-nav.md"
+    },
+    {
+      "id": "hover-sliding-bg",
+      "title": "悬停背景跟随",
+      "enTitle": "Hover Sliding Plate",
+      "category": "鼠标交互",
+      "duration": "Snappy Spring (stiffness 520 / damping 36)",
+      "file": "motion/hover-sliding-bg.md"
+    },
+    {
+      "id": "dynamic-island-morph",
+      "title": "灵动岛多步形变",
+      "enTitle": "Dynamic Island Morph",
+      "category": "原位形变",
+      "duration": "Layout Spring (stiffness 380 / damping 32)",
+      "file": "motion/dynamic-island-morph.md"
+    },
+    {
+      "id": "expandable-toolbar",
+      "title": "动态伸缩工具栏",
+      "enTitle": "Expandable Toolbar",
+      "category": "原位形变",
+      "duration": "Layout Spring (stiffness 380 / damping 32)",
+      "file": "motion/expandable-toolbar.md"
+    },
+    {
+      "id": "morphing-state-pill",
+      "title": "多状态变形按钮",
+      "enTitle": "Morphing State Pill",
+      "category": "微交互反馈",
+      "duration": "Snappy Spring (stiffness 520 / damping 36)",
+      "file": "motion/morphing-state-pill.md"
+    },
+    {
+      "id": "svg-path-draw",
+      "title": "SVG 路径绘制图标",
+      "enTitle": "SVG Path Draw",
+      "category": "微交互反馈",
+      "duration": "240ms (pathLength)",
+      "file": "motion/svg-path-draw.md"
+    },
+    {
+      "id": "error-micro-shake",
+      "title": "表单报错微抖",
+      "enTitle": "Error Micro-Shake",
+      "category": "微交互反馈",
+      "duration": "280ms (阻尼衰减 3 次)",
+      "file": "motion/error-micro-shake.md"
+    },
+    {
+      "id": "haptic-dial-ruler",
+      "title": "精密刻度拨盘",
+      "enTitle": "Haptic Dial Ruler",
+      "category": "浮层与手势",
+      "duration": "Layout Spring + Detent Snap",
+      "file": "motion/haptic-dial-ruler.md"
+    },
+    {
+      "id": "card-deck-cycle",
+      "title": "堆叠牌组洗牌",
+      "enTitle": "Card Deck Cycle",
+      "category": "浮层与手势",
+      "duration": "Layout Spring (stiffness 360 / damping 30)",
+      "file": "motion/card-deck-cycle.md"
+    },
+    {
+      "id": "progressive-blur",
+      "title": "渐进模糊滚动边缘",
+      "enTitle": "Progressive Blur",
+      "category": "列表与滚动",
+      "duration": "220ms 边缘透明度响应",
+      "file": "motion/progressive-blur.md"
+    },
+    {
+      "id": "mask-line-reveal",
+      "title": "文字逐行浮现",
+      "enTitle": "Mask & Blur Reveal",
+      "category": "文字与光影",
+      "duration": "420ms + 45ms 行间错峰",
+      "file": "motion/mask-line-reveal.md"
+    },
+    {
+      "id": "text-shimmer",
+      "title": "文字流光加载",
+      "enTitle": "Text Shimmer",
+      "category": "文字与光影",
+      "duration": "2.2s 循环扫光",
+      "file": "motion/text-shimmer.md"
+    },
+    {
+      "id": "border-beam",
+      "title": "发丝边框流光",
+      "enTitle": "Hairline Border Beam",
+      "category": "文字与光影",
+      "duration": "4.2s 匀速巡航",
+      "file": "motion/border-beam.md"
+    },
+    {
+      "id": "animated-data-beam",
+      "title": "节点连线光束",
+      "enTitle": "Animated Data Beam",
+      "category": "文字与光影",
+      "duration": "1.8s 匀速脉动",
+      "file": "motion/animated-data-beam.md"
+    }
+  ]
+}
