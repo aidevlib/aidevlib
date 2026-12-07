@@ -2,7 +2,7 @@
 
 - ID: `dashboard-ui`
 - 维度: 界面
-- 官网实时对照: https://aidevlib.dev/prompts#compare
+- 官网实时对照: https://aidevlib.com/prompts#compare
 
 ## 常见模糊说法
 > 帮我做一个高级、有科技感、层次分明的指标与任务管理面板。

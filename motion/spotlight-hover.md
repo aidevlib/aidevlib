@@ -6,7 +6,7 @@
 - 缓动 / 物理参数: `radial-gradient + useMotionTemplate`
 - 驱动属性: `background-image (radial-gradient), opacity`
 - 典型槽位: 暗色工程控制台卡片网格
-- 官网在线体验: https://aidevlib.dev/motion/spotlight-hover
+- 官网在线体验: https://aidevlib.com/motion/spotlight-hover
 
 ## 场景概述
 暗色工作台或架构面板中，随鼠标实时照亮细微网格与边界。

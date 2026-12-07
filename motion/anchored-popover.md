@@ -6,7 +6,7 @@
 - 缓动 / 物理参数: `transform-origin 贴锚点 + cubic-bezier(0.22, 1, 0.36, 1)`
 - 驱动属性: `transform (scale 0.94 -> 1, translateY -4px -> 0), opacity`
 - 典型槽位: 表头筛选器 / 更多操作下拉菜单
-- 官网在线体验: https://aidevlib.dev/motion/anchored-popover
+- 官网在线体验: https://aidevlib.com/motion/anchored-popover
 
 ## 场景概述
 下拉菜单与操作气泡紧贴触发按钮边角生长，一眼看清归属关系。

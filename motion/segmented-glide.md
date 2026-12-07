@@ -6,7 +6,7 @@
 - 缓动 / 物理参数: `MOTION_SPRINGS.snappy`
 - 驱动属性: `transform (layoutId 共享滑块), color`
 - 典型槽位: 视图模式分段切换器
-- 官网在线体验: https://aidevlib.dev/motion/segmented-glide
+- 官网在线体验: https://aidevlib.com/motion/segmented-glide
 
 ## 场景概述
 2 至 5 个互斥模式或视图切换，背景滑块按高阻尼弹簧精准滑移。

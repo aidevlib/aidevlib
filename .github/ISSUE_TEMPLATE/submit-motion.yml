@@ -6,7 +6,7 @@ body:
   - type: markdown
     attributes:
       value: |
-        感谢向 **[aidevlib/aidevlib](https://github.com/aidevlib/aidevlib)** 分享优质交互动效实践！审核合入后将按 CC-BY-4.0 共享并同步至 [aidevlib.dev/motion](https://aidevlib.dev/motion) 永久展示你的 GitHub 署名。
+        感谢向 **[aidevlib/aidevlib](https://github.com/aidevlib/aidevlib)** 分享优质交互动效实践！审核合入后将按 CC-BY-4.0 共享并同步至 [aidevlib.com/motion](https://aidevlib.com/motion) 永久展示你的 GitHub 署名。
   - type: input
     id: title
     attributes:

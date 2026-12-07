@@ -6,7 +6,7 @@
 - 缓动 / 物理参数: `linear (rotate 0deg -> 360deg)`
 - 驱动属性: `transform (rotate), CSS mask-composite: exclude`
 - 典型槽位: 核心硬件展示面板 / 激活态 AI 工作区外框
-- 官网在线体验: https://aidevlib.dev/motion/border-beam
+- 官网在线体验: https://aidevlib.com/motion/border-beam
 
 ## 场景概述
 一道 1px 极细银白高光沿哑光黑面板圆角边框平稳巡航，传递精密硬件通电质感。

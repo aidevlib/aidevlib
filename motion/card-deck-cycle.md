@@ -6,7 +6,7 @@
 - 缓动 / 物理参数: `spring({ stiffness: 360, damping: 30, mass: 0.9 })`
 - 驱动属性: `transform (translateX, translateY, scale, rotate), opacity`
 - 典型槽位: 精选案例卡片堆叠 / 引导提示卡组
-- 官网在线体验: https://aidevlib.dev/motion/card-deck-cycle
+- 官网在线体验: https://aidevlib.com/motion/card-deck-cycle
 
 ## 场景概述
 点击或横向拖出顶层卡片将其甩回牌底，后排卡片按纵深阶梯顺滑前移补位。

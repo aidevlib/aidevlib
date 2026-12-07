@@ -6,7 +6,7 @@
 - 缓动 / 物理参数: `cubic-bezier(0.4, 0, 0.2, 1)`
 - 驱动属性: `clip-path (::view-transition-new(root))`
 - 典型槽位: 全局顶栏明暗主题切换按钮 / 偏好设置主题开关
-- 官网在线体验: https://aidevlib.dev/motion/theme-reveal
+- 官网在线体验: https://aidevlib.com/motion/theme-reveal
 
 ## 场景概述
 基于 View Transitions API，新主题以点击坐标为圆心平滑扩散覆盖全屏，零闪烁过渡。

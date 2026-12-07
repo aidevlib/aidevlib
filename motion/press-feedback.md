@@ -6,7 +6,7 @@
 - 缓动 / 物理参数: `cubic-bezier(0.2, 0, 0, 1)`
 - 驱动属性: `transform, background-color, opacity`
 - 典型槽位: 发布变更按钮 / 令牌同步开关
-- 官网在线体验: https://aidevlib.dev/motion/press-feedback
+- 官网在线体验: https://aidevlib.com/motion/press-feedback
 
 ## 场景概述
 高频点击操作与异步发布按钮，即时按压缩放配合无抖动状态切换。

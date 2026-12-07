@@ -6,7 +6,7 @@
 - 缓动 / 物理参数: `keyframes x: [0, -6, 6, -4, 4, -2, 0]`
 - 驱动属性: `transform (translateX), border-color`
 - 典型槽位: 口令/验证码输入框 / 表单必填校验行
-- 官网在线体验: https://aidevlib.dev/motion/error-micro-shake
+- 官网在线体验: https://aidevlib.com/motion/error-micro-shake
 
 ## 场景概述
 校验不通过时触发 280ms 衰减水平微抖（±6px）配原位错误文案，零垂直位移。

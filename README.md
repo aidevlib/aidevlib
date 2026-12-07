@@ -1,7 +1,7 @@
 # AIDevLib Open Knowledge
 
 [![License: CC BY 4.0](https://img.shields.io/badge/License-CC_BY_4.0-111111.svg)](./LICENSE)
-[![Live Gallery](https://img.shields.io/badge/Live_Gallery-aidevlib.dev-111111.svg)](https://aidevlib.dev)
+[![Live Gallery](https://img.shields.io/badge/Live_Gallery-aidevlib.com-111111.svg)](https://aidevlib.com)
 [![Open Knowledge](https://img.shields.io/badge/Format-Markdown_%2B_JSON-555555.svg)](https://github.com/aidevlib/aidevlib)
 
 > 面向 AI 研发时代的开源前端 UI 设计规范、交互动效参数、精准设计提示词与 Agent Skills 纯文字知识仓。
@@ -12,7 +12,7 @@
 
 - **只开源纯文字工程资料**：本仓库（`aidevlib/aidevlib`）仅托管可读 Markdown 文档、结构化 JSON 索引、GitHub Issue 模板与贡献者元数据，不包含站点前端与应用业务源码。
 - **即拿即用，天然适配 AI Agent**：所有条目均可直接复制投喂给 Antigravity、Claude Code、Codex、Cursor 等 AI 编码工具，也可通过 `index.json` 接入自动化工作流。
-- **在线交互对照**：前往 [https://aidevlib.dev](https://aidevlib.dev) 体验实时正反对照、慢放动效画廊、开源组件与产品原型；AI 检索索引见 [llms.txt](https://aidevlib.dev/llms.txt) 与 [llms-full.txt](https://aidevlib.dev/llms-full.txt)。
+- **在线交互对照**：前往 [https://aidevlib.com](https://aidevlib.com) 体验实时正反对照、慢放动效画廊、开源组件与产品原型；AI 检索索引见 [llms.txt](https://aidevlib.com/llms.txt) 与 [llms-full.txt](https://aidevlib.com/llms-full.txt)。
 - **Pure-text only**: This repository intentionally contains only Markdown specifications, structured JSON indexes, Issue forms, and contributor metadata under **CC-BY-4.0**. Private application source code is strictly excluded.
 
 ## 目录结构 · Repository Structure

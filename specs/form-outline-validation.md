@@ -2,7 +2,7 @@
 
 - ID: `form-outline-validation`
 - 简称: 长表单目录与校验
-- 官网对照页: https://aidevlib.dev/specs#form-outline-validation
+- 官网对照页: https://aidevlib.com/specs#form-outline-validation
 
 ## 规范摘要
 为区块数 ≥ 3 且高度 ≥ 1.5× 视口的长表单提供自适应双形态目录（双栏录单用页头下横向吸顶条 0px 挤压；无侧栏单主卡 7~12 区块宽屏用无框竖向目录），并建立「初进不标红 → 失焦轻提示 → 提交一次全量标红 + 首错平滑定位聚焦 + N 处待补连续清零」的校验闭环。

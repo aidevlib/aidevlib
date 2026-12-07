@@ -6,7 +6,7 @@
 - 缓动 / 物理参数: `useSpring({ stiffness: 320, damping: 24, mass: 0.4 })`
 - 驱动属性: `transform (translate3d x/y)`
 - 典型槽位: 首页唯一主 CTA 按钮
-- 官网在线体验: https://aidevlib.dev/motion/magnetic-button
+- 官网在线体验: https://aidevlib.com/motion/magnetic-button
 
 ## 场景概述
 官网唯一主 CTA 或画布焦点操作，靠近即产生克制引力牵引。

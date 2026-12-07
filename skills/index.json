@@ -29,17 +29,17 @@
       "id": "dx-form-schema-modeling",
       "name": "dx-form-schema-modeling",
       "title": "自定义表单 Schema 与联动建模",
-      "category": "表单与流程",
+      "category": "表单与场景",
       "summary": "基于 @daxiangme/form-core 与 @daxiangme/form-react 规范设计字段模型、子表明细、只读权限与校验映射。",
       "file": "skills/dx-form-schema-modeling/SKILL.md"
     },
     {
-      "id": "bpmn-nova-workflow-modeling",
-      "name": "bpmn-nova-workflow-modeling",
-      "title": "BPMN Nova 流程建模与审批轨迹接入",
-      "category": "表单与流程",
-      "summary": "规范生成兼容 Flowable / Activiti 的 BPMN 2.0 XML，组装 ProcessInstanceSnapshot 并与表单节点联动。",
-      "file": "skills/bpmn-nova-workflow-modeling/SKILL.md"
+      "id": "saas-login-and-prototype-craft",
+      "name": "saas-login-and-prototype-craft",
+      "title": "SaaS 登录范式与双层原型架构",
+      "category": "表单与场景",
+      "summary": "按 3 大登录交互范式 × 2 种精选画布构建现代 B2B 登录系统，并以整站系统 + 单页场景双层原型架构落地高密度数据列表与业务工作台。",
+      "file": "skills/saas-login-and-prototype-craft/SKILL.md"
     },
     {
       "id": "spec-driven-planning",

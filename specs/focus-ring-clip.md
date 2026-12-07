@@ -2,7 +2,7 @@
 
 - ID: `focus-ring-clip`
 - 简称: 聚焦环防裁切
-- 官网对照页: https://aidevlib.dev/specs#focus-ring-clip
+- 官网对照页: https://aidevlib.com/specs#focus-ring-clip
 
 ## 规范摘要
 shadcn 输入框与按钮的 3px 聚焦环画在边框外侧，置于 overflow-auto/hidden 容器内必须留出 4px 缓冲。

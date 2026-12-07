@@ -6,7 +6,7 @@
 - 缓动 / 物理参数: `tabular-nums + 方向性 translateY 滚轮`
 - 驱动属性: `transform (translateY), opacity`
 - 典型槽位: 价格方案数字 / 待办统计计数器
-- 官网在线体验: https://aidevlib.dev/motion/rolling-number
+- 官网在线体验: https://aidevlib.com/motion/rolling-number
 
 ## 场景概述
 价格切换、核心指标或计数增减时，按变化方向单数字垂直滚动落位。

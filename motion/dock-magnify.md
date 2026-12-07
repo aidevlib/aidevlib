@@ -6,7 +6,7 @@
 - 缓动 / 物理参数: `distance -> width/scale bell curve + useSpring`
 - 驱动属性: `width / transform (scale), opacity (tooltip)`
 - 典型槽位: 画布底部快捷工具坞
-- 官网在线体验: https://aidevlib.dev/motion/dock-magnify
+- 官网在线体验: https://aidevlib.com/motion/dock-magnify
 
 ## 场景概述
 画布底部快捷工具坞，指针扫过时图标按距离呈现物理波浪放大。

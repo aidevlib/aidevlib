@@ -6,7 +6,7 @@
 - 缓动 / 物理参数: `spring({ stiffness: 520, damping: 36, mass: 0.8 })`
 - 驱动属性: `transform (layout FLIP, scale), opacity`
 - 典型槽位: 表单提交发布按钮 / 异步部署主按钮
-- 官网在线体验: https://aidevlib.dev/motion/morphing-state-pill
+- 官网在线体验: https://aidevlib.com/motion/morphing-state-pill
 
 ## 场景概述
 单枚主按钮在待提交、加载中、成功勾选与失败态之间平滑形变宽度与图标。

@@ -6,7 +6,7 @@
 - 缓动 / 物理参数: `spring({ stiffness: 520, damping: 36, mass: 0.8 })`
 - 驱动属性: `transform (layoutId FLIP), opacity`
 - 典型槽位: 能力矩阵网格 / 快捷命令卡片组
-- 官网在线体验: https://aidevlib.dev/motion/hover-sliding-bg
+- 官网在线体验: https://aidevlib.com/motion/hover-sliding-bg
 
 ## 场景概述
 指针在卡片网格间移动时，柔和浅底块通过共享 layoutId 顺滑滑移跟手高亮。

@@ -6,7 +6,7 @@
 - 缓动 / 物理参数: `Reorder.Group + whileDrag 轻微抬升`
 - 驱动属性: `transform (translateY, scale 1.02), box-shadow`
 - 典型槽位: 表单字段列表 / 看板任务列
-- 官网在线体验: https://aidevlib.dev/motion/drag-reorder
+- 官网在线体验: https://aidevlib.com/motion/drag-reorder
 
 ## 场景概述
 表单字段、审批步骤或优先级条目直接拖起调序，邻居顺滑让位吸附。

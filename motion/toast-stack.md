@@ -6,7 +6,7 @@
 - 缓动 / 物理参数: `scale(1 - i * 0.05) + translateY 叠层展开`
 - 驱动属性: `transform (translateY, scale), opacity`
 - 典型槽位: 全局异步任务通知队列
-- 官网在线体验: https://aidevlib.dev/motion/toast-stack
+- 官网在线体验: https://aidevlib.com/motion/toast-stack
 
 ## 场景概述
 多条跨区通知静默收拢为景深叠牌，悬停时平滑扇形展开阅读。

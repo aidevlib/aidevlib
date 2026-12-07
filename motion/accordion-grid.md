@@ -6,7 +6,7 @@
 - 缓动 / 物理参数: `cubic-bezier(0.22, 1, 0.36, 1)`
 - 驱动属性: `grid-template-rows (0fr -> 1fr), opacity`
 - 典型槽位: 节点高级参数折叠分组 / FAQ 条目
-- 官网在线体验: https://aidevlib.dev/motion/accordion-grid
+- 官网在线体验: https://aidevlib.com/motion/accordion-grid
 
 ## 场景概述
 FAQ 与节点高级参数区，按内容真实高度插值，彻底消除 max-height 死区。

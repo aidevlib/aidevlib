@@ -6,7 +6,7 @@
 - 缓动 / 物理参数: `scaleX linear 充能 + snappy 回撤`
 - 驱动属性: `transform (scaleX progress, scale 0.98), color`
 - 典型槽位: 删除项目 / 清空沙盒数据按钮
-- 官网在线体验: https://aidevlib.dev/motion/hold-to-confirm
+- 官网在线体验: https://aidevlib.com/motion/hold-to-confirm
 
 ## 场景概述
 高危或破坏性操作用长按进度充能替代弹窗打断，松手即刻撤销。

@@ -1,7 +1,7 @@
 blank_issues_enabled: true
 contact_links:
   - name: AIDevLib 在线交互画廊与规范对照台
-    url: https://aidevlib.dev
+    url: https://aidevlib.com
     about: 浏览可交互的 UI 设计规范对照、交互动效画廊、精选开源组件与原型资源库
   - name: 浏览开源纯文字知识仓目录 (aidevlib/aidevlib)
     url: https://github.com/aidevlib/aidevlib

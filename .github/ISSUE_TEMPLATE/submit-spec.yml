@@ -6,7 +6,7 @@ body:
   - type: markdown
     attributes:
       value: |
-        感谢参与 **[aidevlib/aidevlib](https://github.com/aidevlib/aidevlib)** 纯文字开源知识仓共建！你的规范经审核合入后将按 CC-BY-4.0 开源共享，并同步到 [aidevlib.dev](https://aidevlib.dev) 在条目底部与贡献者墙永久署名你的 GitHub 账号。
+        感谢参与 **[aidevlib/aidevlib](https://github.com/aidevlib/aidevlib)** 纯文字开源知识仓共建！你的规范经审核合入后将按 CC-BY-4.0 开源共享，并同步到 [aidevlib.com](https://aidevlib.com) 在条目底部与贡献者墙永久署名你的 GitHub 账号。
   - type: input
     id: title
     attributes:

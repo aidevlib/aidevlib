@@ -2,7 +2,7 @@
 
 - ID: `baseline-alignment`
 - 简称: 16px 参考线
-- 官网对照页: https://aidevlib.dev/specs#baseline-alignment
+- 官网对照页: https://aidevlib.com/specs#baseline-alignment
 
 ## 规范摘要
 对齐卡片内部标题、正文、表单左缘与表格首列在同一条 16px 参考线上，而不是只把外框对齐。

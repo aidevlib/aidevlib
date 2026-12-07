@@ -6,7 +6,7 @@
 - 缓动 / 物理参数: `MOTION_SPRINGS.layout`
 - 驱动属性: `transform (FLIP layout), opacity`
 - 典型槽位: 可排序与筛选的任务列表
-- 官网在线体验: https://aidevlib.dev/motion/list-reorder
+- 官网在线体验: https://aidevlib.com/motion/list-reorder
 
 ## 场景概述
 任务排序、筛选与增删，合成层 FLIP 弹簧让条目去向一目了然。

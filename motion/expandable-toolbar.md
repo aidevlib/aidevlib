@@ -6,7 +6,7 @@
 - 缓动 / 物理参数: `spring({ stiffness: 380, damping: 32, mass: 0.9 })`
 - 驱动属性: `transform (layout FLIP), opacity`
 - 典型槽位: 画布顶部浮动操作栏 / 列表行内搜索扩展栏
-- 官网在线体验: https://aidevlib.dev/motion/expandable-toolbar
+- 官网在线体验: https://aidevlib.com/motion/expandable-toolbar
 
 ## 场景概述
 紧凑工具栏点击搜索或筛选后原地横向延展为输入框，关闭后平滑收拢回胶囊。

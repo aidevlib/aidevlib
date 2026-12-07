@@ -6,7 +6,7 @@
 - 缓动 / 物理参数: `drag="x" + velocity / offset 消散判定`
 - 驱动属性: `transform (translateX), opacity`
 - 典型槽位: 通知收件箱 / 待办归档卡片
-- 官网在线体验: https://aidevlib.dev/motion/swipe-dismiss
+- 官网在线体验: https://aidevlib.com/motion/swipe-dismiss
 
 ## 场景概述
 收件箱条目或通知卡片支持横向拖滑归档，达阈值甩出、未达标弹性回正。

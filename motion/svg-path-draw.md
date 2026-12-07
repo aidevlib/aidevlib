@@ -6,7 +6,7 @@
 - 缓动 / 物理参数: `cubic-bezier(0.22, 1, 0.36, 1)`
 - 驱动属性: `stroke-dashoffset (pathLength), opacity`
 - 典型槽位: 复制成功勾选 / 表单校验通过 / 锁定状态图标
-- 官网在线体验: https://aidevlib.dev/motion/svg-path-draw
+- 官网在线体验: https://aidevlib.com/motion/svg-path-draw
 
 ## 场景概述
 用 motion.path pathLength 从 0 到 1 按笔顺精准绘出矢量图标，赋予极轻的完成确认感。

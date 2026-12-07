@@ -6,7 +6,7 @@
 - 缓动 / 物理参数: `spring({ stiffness: 380, damping: 32, mass: 0.9 })`
 - 驱动属性: `transform (translateX), width, height, opacity`
 - 典型槽位: 官网顶栏多级产品导航菜单
-- 官网在线体验: https://aidevlib.dev/motion/direction-aware-nav
+- 官网在线体验: https://aidevlib.com/motion/direction-aware-nav
 
 ## 场景概述
 悬停相邻导航项时共享弹层平滑缩放尺寸，内部面板按移动方向左右滑切。

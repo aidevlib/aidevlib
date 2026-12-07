@@ -6,7 +6,7 @@
 - 缓动 / 物理参数: `spring({ stiffness: 380, damping: 32, mass: 0.9 })`
 - 驱动属性: `transform (layout FLIP), opacity, filter (blur 4px -> 0)`
 - 典型槽位: 顶部实时任务状态胶囊 / 审批流进展岛
-- 官网在线体验: https://aidevlib.dev/motion/dynamic-island-morph
+- 官网在线体验: https://aidevlib.com/motion/dynamic-island-morph
 
 ## 场景概述
 单一哑光黑胶囊在紧凑态、展开预览与完成态之间连续形变宽高圆角与轻模糊切换。

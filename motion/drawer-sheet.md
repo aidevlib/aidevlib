@@ -6,7 +6,7 @@
 - 缓动 / 物理参数: `入场 (0.22, 1, 0.36, 1) / 退场 (0.4, 0, 1, 1)`
 - 驱动属性: `transform (translateX, scale), opacity`
 - 典型槽位: 列表行右侧详情检查器抽屉
-- 官网在线体验: https://aidevlib.dev/motion/drawer-sheet
+- 官网在线体验: https://aidevlib.com/motion/drawer-sheet
 
 ## 场景概述
 列表行或画布节点的详情检查器，主画布微缩交代景深且随时可打断。

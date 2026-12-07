@@ -6,7 +6,7 @@
 - 缓动 / 物理参数: `cubic-bezier(0.2, 0, 0, 1)`
 - 驱动属性: `background-color, color (无边框、无圆角)`
 - 典型槽位: 列表行内保存与单项校验行
-- 官网在线体验: https://aidevlib.dev/motion/inline-wash
+- 官网在线体验: https://aidevlib.com/motion/inline-wash
 
 ## 场景概述
 行内保存或单项校验时，无边框极淡语义底色 1.5s 静默淡出不扰流。

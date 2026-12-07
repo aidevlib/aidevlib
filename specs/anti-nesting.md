@@ -2,7 +2,7 @@
 
 - ID: `anti-nesting`
 - 简称: 反嵌套容器
-- 官网对照页: https://aidevlib.dev/specs#anti-nesting
+- 官网对照页: https://aidevlib.com/specs#anti-nesting
 
 ## 规范摘要
 容器最多一层，弹窗与卡片内部改用间距阶梯、字阶、1px 分隔线或无框无圆角淡底色分层，绝不卡片套卡片。

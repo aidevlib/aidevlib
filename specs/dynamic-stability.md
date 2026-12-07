@@ -2,7 +2,7 @@
 
 - ID: `dynamic-stability`
 - 简称: 动态防抖动
-- 官网对照页: https://aidevlib.dev/specs#dynamic-stability
+- 官网对照页: https://aidevlib.com/specs#dynamic-stability
 
 ## 规范摘要
 防抖动的根基是容器定高而非硬留跨分类旧数据：命中缓存或 <150ms 零延迟瞬切，同构筛选保留旧行配顶部 1.5px 流动细线，异构分类冷加载超 150ms 原地展示等高骨架行。

@@ -6,7 +6,7 @@
 - 缓动 / 物理参数: `cubic-bezier(0.22, 1, 0.36, 1)`
 - 驱动属性: `backdrop-filter, mask-image, opacity`
 - 典型槽位: 对话流/长列表上下边缘渐隐羽化层
-- 官网在线体验: https://aidevlib.dev/motion/progressive-blur
+- 官网在线体验: https://aidevlib.com/motion/progressive-blur
 
 ## 场景概述
 用多层递增 backdrop-filter 与 mask-image 在滚动区上下边缘营造自然光学渐隐。

@@ -2,7 +2,7 @@
 
 - ID: `hero-layout`
 - 维度: 界面
-- 官网实时对照: https://aidevlib.dev/prompts#compare
+- 官网实时对照: https://aidevlib.com/prompts#compare
 
 ## 常见模糊说法
 > 做一个像顶级科技公司一样的现代官网首页首屏，大气有设计感。

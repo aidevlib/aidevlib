@@ -2,7 +2,7 @@
 
 - ID: `flex-col-axis-inversion`
 - 简称: 隐式 flex-col 防轴反转
-- 官网对照页: https://aidevlib.dev/specs#flex-col-axis-inversion
+- 官网对照页: https://aidevlib.com/specs#flex-col-axis-inversion
 
 ## 规范摘要
 在默认内置 flex flex-col 的封装容器（DxInsetBlock / Card / DxPageCard 等）上排布横向工具条时，仅写 className="flex items-center justify-between" 无法移除 flex-col，因 flex 属 display 组、flex-col 属 flex-direction 组，tailwind-merge 跨组不冲突，导致主轴仍纵向、justify-between 失效且 items-center 翻转为水平居中。
@@ -10,7 +10,7 @@
 ## 正反方案对比
 - **遵循规范**: 调用层显式传 direction="row" 或在 className 中写明 flex-row 精确剔除 flex-col；组件设计层为通用浅底容器提供显式 direction?: "col" | "row" prop，消除隐式方向污染。
 - **常见反例**: 沿用原生 <div> 惯性，在自带 flex-col 的封装容器上只写 className="flex flex-wrap items-center justify-between"，导致左右横向工具条崩塌成「上下两行 + 悬空水平居中」，连分隔竖线 | 都掉到第二行左侧。
-- **工程原因**: 这是 React + Tailwind / shadcn 项目中极易让人类前端与 AI 同时踩坑的“静默排版陷阱”：原生 <div> 加 flex 时默认 flex-direction: row，但二次封装的浅底区块与卡片原语（DxInsetBlock / shadcn Card / DxPageCard）为默认纵向堆叠内部区块，通常写死了 flex flex-col。由于 tailwind-merge 严格按 CSS 属性组去重，display 组的 flex 永远不会覆盖 flex-direction 组的 flex-col。一旦 flex-col 残留，主轴与交叉轴瞬间互换 90°：原本负责左右推开的 justify-between 落到纵向彻底失效，而原本负责单行垂直居中的 items-center（align-items: center）翻转为“水平居中”，把上下两行吸到容器正中央，仅看调用方 JSX 几乎察觉不到任何语法错误。
+- **工程原因**: 这是 React + Tailwind / shadcn 项目中极易让人类前端与 AI 同时踩坑的“静默排版陷阱”：原生 <div> 加 flex 时默认 flex-direction: row，但二次封装的浅底区块与卡片原语（DxInsetBlock / shadcn Card / DxPageCard）为默认纵向堆叠内部区块，通常写死了 flex flex-col。由于 tailwind-merge 严格按 CSS 属性组去重，display 组的 flex 永远不会覆盖 flex-direction 组的 flex-col。一旦 flex-col 残留，主轴与交叉轴瞬间互换 90°：原本负责左右推开的 justify-between 落到纵向彻底失效，而原本负责单行垂直居中的 items-center（align-items: center）翻转为“水平居中”，把上下两行吸到容器正中央；仅看调用方 JSX 几乎察觉不到任何语法错误。
 
 ## 量化指标影响
 | 维度 | 遵循规范 | 常见反例 |
@@ -102,7 +102,7 @@ export function DxInsetBlock({ direction = 'col', className, children }: DxInset
 
 ### 一、必须先理解的底层 CSS 与 tailwind-merge 原理
 - 几乎所有 React + Tailwind / shadcn 二次封装容器（如 DxInsetBlock、Card、DxPageCard、DialogContent）默认内置了 `flex flex-col`。
-- 当调用方沿用原生 `<div>` 心智只写 `className="flex items-center justify-between"` 时：在 `tailwind-merge`（`cn()`）中，`flex` 属于 `display` 属性组，而 `flex-col` 属于 `flex-direction` 属性组，**跨组互不冲突，`tailwind-merge` 绝不会删除原有的 `flex-col`**！
+- 当调用方沿用原生 `<div>` 心智只写 `className="flex items-center justify-between"` 时：在 `tailwind-merge`（`cn()`）中，`flex` 属于 `display` 属性组，而 `flex-col` 属于 `flex-direction` 属性组：**跨组互不冲突，`tailwind-merge` 绝不会删除原有的 `flex-col`**！
 - 残留的 `flex-col` 会使主轴保持纵向（↓）、交叉轴变为水平（↔），产生 90° 轴反转连锁反应：`justify-between` 落到纵向彻底失效，而原本用于单行“垂直居中”的 **`items-center` 翻转为“水平居中”**，把左右两块强制堆成上下两行并吸到容器正中央（连夹在中间的 `|` 竖分隔线也会掉到第二行最左边）。
 
 ### 二、双层防坑铁律（调用层 + 组件设计层必须同时落地）

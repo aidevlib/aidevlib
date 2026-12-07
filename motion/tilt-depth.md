@@ -6,7 +6,7 @@
 - 缓动 / 物理参数: `perspective(800px) + rotateX / rotateY (±10°)`
 - 驱动属性: `transform (rotateX, rotateY), specular glare`
 - 典型槽位: 产品特性标本卡 / 硬件展示卡
-- 官网在线体验: https://aidevlib.dev/motion/tilt-depth
+- 官网在线体验: https://aidevlib.com/motion/tilt-depth
 
 ## 场景概述
 展示硬件卡片或架构标本时，随指针产生细腻 3D 倾角与高光扫过。

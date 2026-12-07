@@ -6,7 +6,7 @@
 - 缓动 / 物理参数: `cubic-bezier(0.4, 0, 0.2, 1)`
 - 驱动属性: `transform (1.5px 细线), opacity (容器定高、尺寸零变化)`
 - 典型槽位: 分类切换弹窗与异步文件列表
-- 官网在线体验: https://aidevlib.dev/motion/async-zero-jitter
+- 官网在线体验: https://aidevlib.com/motion/async-zero-jitter
 
 ## 场景概述
 容器定高锁死坐标，按缓存 0ms 瞬切、同构筛选 1.5px 流动细线与异构 150ms 等高骨架分层响应。

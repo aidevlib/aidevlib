@@ -6,7 +6,7 @@
 - 缓动 / 物理参数: `spring({ stiffness: 420, damping: 34 })`
 - 驱动属性: `transform (translateX, scaleY), opacity`
 - 典型槽位: 参数微调刻度尺 / 缩放比例精密调节器
-- 官网在线体验: https://aidevlib.dev/motion/haptic-dial-ruler
+- 官网在线体验: https://aidevlib.com/motion/haptic-dial-ruler
 
 ## 场景概述
 横向拖动刻度标尺时中心邻近刻度自然抬升放大，松手带惯性吸附最近刻度并实时读数。

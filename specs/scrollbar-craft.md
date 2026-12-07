@@ -2,7 +2,7 @@
 
 - ID: `scrollbar-craft`
 - 简称: 滚动条与容器隔离
-- 官网对照页: https://aidevlib.dev/specs#scrollbar-craft
+- 官网对照页: https://aidevlib.com/specs#scrollbar-craft
 
 ## 规范摘要
 建立全悬浮 0px 占位滚动条体系：根页面隐藏原生经典白轨并配全局悬浮 <ViewportScrollbar />（保留 100% 原生 window 滚动），弹窗与侧栏采用 <ScrollArea> 内容内侧悬浮，虚拟列表/粘性表格按需挂局部 .dx-scrollbar。

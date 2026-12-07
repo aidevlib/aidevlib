@@ -2,7 +2,7 @@
 
 - ID: `inline-feedback`
 - 维度: 交互
-- 官网实时对照: https://aidevlib.dev/prompts#compare
+- 官网实时对照: https://aidevlib.com/prompts#compare
 
 ## 常见模糊说法
 > 用户点击行内保存或者校验失败时，给出明确友好的提示反馈。

@@ -6,7 +6,7 @@
 - 缓动 / 物理参数: `linear (background-position 100% -> -100%)`
 - 驱动属性: `background-position (background-clip: text)`
 - 典型槽位: AI Agent 思考中状态行 / 推理步骤提示文案
-- 官网在线体验: https://aidevlib.dev/motion/text-shimmer
+- 官网在线体验: https://aidevlib.com/motion/text-shimmer
 
 ## 场景概述
 用克制的单色银白高光沿文字缓慢扫过，优雅表达 AI 正在思考或流式生成。

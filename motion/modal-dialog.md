@@ -6,7 +6,7 @@
 - 缓动 / 物理参数: `cubic-bezier(0.22, 1, 0.36, 1)`
 - 驱动属性: `transform (scale 0.96 -> 1), opacity`
 - 典型槽位: 全局 ⌘K 命令面板 / 确认弹窗
-- 官网在线体验: https://aidevlib.dev/motion/modal-dialog
+- 官网在线体验: https://aidevlib.com/motion/modal-dialog
 
 ## 场景概述
 ⌘K 命令面板与聚焦确认框，0.96 至 1.0 轻盈入场且键盘零延迟响应。

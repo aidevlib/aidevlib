@@ -2,7 +2,7 @@
 
 - ID: `sidebar-selection`
 - 维度: 界面
-- 官网实时对照: https://aidevlib.dev/prompts#compare
+- 官网实时对照: https://aidevlib.com/prompts#compare
 
 ## 常见模糊说法
 > 左侧导航栏的当前选中项要醒目一点，让用户一眼能看清。

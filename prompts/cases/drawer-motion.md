@@ -2,7 +2,7 @@
 
 - ID: `drawer-motion`
 - 维度: 动效
-- 官网实时对照: https://aidevlib.dev/prompts#compare
+- 官网实时对照: https://aidevlib.com/prompts#compare
 
 ## 常见模糊说法
 > 给右侧详情抽屉加一个丝滑酷炫一点的滑入动画，看起来高级些。

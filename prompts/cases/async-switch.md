@@ -2,7 +2,7 @@
 
 - ID: `async-switch`
 - 维度: 交互
-- 官网实时对照: https://aidevlib.dev/prompts#compare
+- 官网实时对照: https://aidevlib.com/prompts#compare
 
 ## 常见模糊说法
 > 切换分类和筛选数据的时候体验好一点，加载不要显得太生硬。

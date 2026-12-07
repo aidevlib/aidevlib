@@ -6,7 +6,7 @@
 - 缓动 / 物理参数: `MOTION_SPRINGS.layout + shared layoutId`
 - 驱动属性: `transform (FLIP layoutId), border-radius, opacity`
 - 典型槽位: 新建任务胶囊 / 列表详情卡片
-- 官网在线体验: https://aidevlib.dev/motion/in-place-expand
+- 官网在线体验: https://aidevlib.com/motion/in-place-expand
 
 ## 场景概述
 按钮或摘要卡片就地生长为详情编辑面板，保留完整空间连续性。

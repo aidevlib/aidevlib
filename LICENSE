@@ -400,5 +400,5 @@ AIDevLib 开源知识仓署名说明（CC-BY-4.0 简明中文提示）
 
 本仓库（https://github.com/aidevlib/aidevlib）中所有纯文字工程规范、交互动效参数、设计提示词与 Agent Skills 资料均采用 Creative Commons Attribution 4.0 International（CC-BY-4.0）协议开源：
 - 你可以自由复制、分发、演绎并用于个人或商业项目，也可直接投喂给任意 AI 编码工具；
-- 公开转发、二次整理或用于衍生文档时，请保留来源署名「AIDevLib (https://github.com/aidevlib/aidevlib / https://aidevlib.dev)」并注明是否作了修改；
+- 公开转发、二次整理或用于衍生文档时，请保留来源署名「AIDevLib (https://github.com/aidevlib/aidevlib / https://aidevlib.com)」并注明是否作了修改；
 - 通过 GitHub Issue 提交并经审核合入的社区贡献内容，同样按 CC-BY-4.0 协议共享，并在 contributors.json 与官网永久署名你的 GitHub 账号。

@@ -6,13 +6,13 @@
 - 缓动 / 物理参数: `linear (stroke-dashoffset 120 -> 0)`
 - 驱动属性: `stroke-dashoffset, opacity`
 - 典型槽位: 系统架构流向图 / 表单 × 流程 × Agent 链路图
-- 官网在线体验: https://aidevlib.dev/motion/animated-data-beam
+- 官网在线体验: https://aidevlib.com/motion/animated-data-beam
 
 ## 场景概述
 节点之间以克制的 SVG 贝塞尔导轨相连，细银光脉冲沿路径平稳流动交代数据流向。
 
 ## 适用与禁用边界
-- **适用场景**: 系统架构流向图（dx-form -> BPMN Nova -> AI Agent）、工作流执行链路、多服务集成拓扑展示。
+- **适用场景**: 系统架构流向图（dx-form 表单联动 -> 原型工作台 -> AI Agent）、状态流转链路、多服务集成拓扑展示。
 - **避免使用**: 超过 20 条交叉连线的复杂密集拓扑图（过多同步光束会制造视觉噪声，应改为悬停高亮单条链路）。
 - **可打断与降级规则**: 支持一键切换正向/反向回传流向或暂停；减弱动效下隐藏脉冲动画，仅保留清晰的静态导轨与方向箭头。
 

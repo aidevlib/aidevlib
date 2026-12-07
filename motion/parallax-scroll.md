@@ -6,7 +6,7 @@
 - 缓动 / 物理参数: `useScroll({ container }) + useTransform`
 - 驱动属性: `transform (scaleX, translateY), opacity, height`
 - 典型槽位: 长文档吸顶标题栏与阅读进度条
-- 官网在线体验: https://aidevlib.dev/motion/parallax-scroll
+- 官网在线体验: https://aidevlib.com/motion/parallax-scroll
 
 ## 场景概述
 文档与长面板滚动时，吸顶标题连续收缩、进度细线与视差层 1:1 联动。

@@ -6,7 +6,7 @@ body:
   - type: markdown
     attributes:
       value: |
-        感谢向 **[aidevlib/aidevlib](https://github.com/aidevlib/aidevlib)** 分享可复用的 AI 工程技能！审核合入后将按 CC-BY-4.0 共享并收录到 [aidevlib.dev/skills](https://aidevlib.dev/skills) 永久署名你的 GitHub 账号。
+        感谢向 **[aidevlib/aidevlib](https://github.com/aidevlib/aidevlib)** 分享可复用的 AI 工程技能！审核合入后将按 CC-BY-4.0 共享并收录到 [aidevlib.com/skills](https://aidevlib.com/skills) 永久署名你的 GitHub 账号。
   - type: input
     id: name
     attributes:

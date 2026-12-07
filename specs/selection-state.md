@@ -2,7 +2,7 @@
 
 - ID: `selection-state`
 - 简称: 选中态规范
-- 官网对照页: https://aidevlib.dev/specs#selection-state
+- 官网对照页: https://aidevlib.com/specs#selection-state
 
 ## 规范摘要
 侧栏、目录树、列表选中项统一使用无边框圆角浅色填充，严禁添加左侧彩色竖条或外圈描边。

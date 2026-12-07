@@ -6,7 +6,7 @@
 - 缓动 / 物理参数: `cubic-bezier(0.22, 1, 0.36, 1)`
 - 驱动属性: `transform (translateY), opacity, filter (blur 6px -> 0)`
 - 典型槽位: 官网发布页主标题 / 宣言剧场大字入场
-- 官网在线体验: https://aidevlib.dev/motion/mask-line-reveal
+- 官网在线体验: https://aidevlib.com/motion/mask-line-reveal
 
 ## 场景概述
 每行标题包裹在基线裁切遮罩内，以 45ms 错峰从下方升起并褪去 6px 轻柔失焦。

@@ -2,7 +2,7 @@
 
 - ID: `dialog-architecture`
 - 简称: 弹窗尺寸与结构
-- 官网对照页: https://aidevlib.dev/specs#dialog-architecture
+- 官网对照页: https://aidevlib.com/specs#dialog-architecture
 
 ## 规范摘要
 统一 sm / md / lg / xl 四档宽高令牌与 DialogHeader + DialogBody + DialogFooter 三段式 Flex 结构，彻底消除外层滚动右缝、浮层截断、短表单多余滚动条与顶部聚焦环被切。
