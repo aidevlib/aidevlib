@@ -42,23 +42,23 @@
 | R2 · 常规裁切与 p-0 覆写 | overflow-hidden / auto / y-auto | 四向 < 4px（含 p-0 / pt-0 覆写） | 按有无可见边框分流：无框删多余 overflow-hidden（留 min-h-0）或加 p-1 -m-1；有框改内部留白 >= 4px 或 focus-within 上提；paddedComponents 被显式 p-0 覆写时照常拦截 |
 | R3 · 结构槽位断层 | TabsContent / DialogBody / SheetBody | 内部零留白裁切或漏 pt-1+ | 禁止在 DialogBody 内再套一层零内边距 overflow-hidden 废掉外层留白；TabsContent、SheetBody / DrawerBody 必须保证首行输入顶部与侧边 >= 4px 缓冲 |
 | R4 · 隐形黑盒滚条组件 | ScrollArea / el-scrollbar / n-scrollbar | 合并内外留白仍 < 4px | 滚条组件内部自带 overflow: hidden/scroll；合并检查 className / viewportClassName / contentClassName，内层补 p-1（4px）并在无框外层配 -m-1 抵消位移 |
-| R5 · 临界缓冲与删环规避 | p-0.5 / p-[3px] / ring-0 | 1~3px 凑数或删聚焦环 | 1~3px 在高 DPI 缩放下照样裁切，必须 >= 4px（p-1 起步）；严禁在可聚焦控件上写 focus-visible:ring-0 / focus:ring-0 或无替代焦点的裸 outline-none 逃避检查 |
+| R5 · 临界缓冲与删环规避 | p-0.5 / p-[3px] / ring-0 | 1~3px 凑数或删聚焦环 | 1~3px 在高 DPI 缩放下照样裁切，必须 >= 4px（p-1 起步）；严禁在可聚焦控件上写 focus-visible:ring-0 逃避检查（0.1.1 自动豁免由外层 focus-within:ring-* / has-[:focus] / data-slot="input-group" 或 data-focus-ring-host / data-focus-ring-delegated 托管的内层 ring-0 控件，零误报） |
 | R6 · 带框容器禁负外边距 | 可见 border + -m-1 / -mx-1 / -my-1 | 有框同时出现负 margin | 带可见边框（排除 border-0 / border-none / border-transparent）的容器严禁负外边距，避免外框撑歪破坏 16px 参考线；改用内部 >= 4px 留白或 focus-within 上提 |
 
 ### 三层防护纵深体系（从 80% 静态拦截走到 100% 真实像素零漏网）
 - 第 1 层 · 软规则（AGENTS.md / CLAUDE.md）：写入 3 行精简 WHEN / MUST / NEVER，让 AI 出码第一稿就按三档解法选型，避免事后返工。
-- 第 2 层 · 静态 AST 硬拦截（@aidevlib/eslint-plugin-ui · @aidevlib/ui/no-clipped-focus-ring）：覆盖 R1～R6 拦截 80%～85% 同文件裁切、临界 1~3px 留白、删环规避与有框负 margin；记得将底层 base/ 或 components/ui/ 原语目录加入 ignores，按宿主组件名通过 options 扩展。
-- 第 3 层 · 浏览器运行时 DOM 几何探针（@aidevlib/eslint-plugin-ui/audit）：跨 3~5 层自定义封装或深层 CSS Module 超出静态 AST 视野，直接引入 auditPageGeometry / formatAuditReport 或开发态 installFocusClipWatcher()，按真实渲染像素 getBoundingClientRect() 四边间距 < 4px 100% 抓现行。
+- 第 2 层 · 静态 AST 硬拦截（@aidevlib/eslint-plugin-ui >= 0.1.1 · @aidevlib/ui/no-clipped-focus-ring）：覆盖 R1～R6 拦截 80%～85% 同文件裁切、临界 1~3px 留白、删环规避与有框负 margin（自动豁免外层复合聚焦托管的内层 ring-0）；将 **/components/base/**、**/components/ui/**、**/ui/src/base/** 加入 ignores，按宿主组件名通过 options 扩展。
+- 第 3 层 · 浏览器运行时 DOM 几何探针（@aidevlib/eslint-plugin-ui/audit）：跨 3~5 层自定义封装或深层 CSS Module 超出静态 AST 视野，直接引入 auditPageGeometry / formatAuditReport 或开发态 installFocusClipWatcher()（支持 ignoreSelectors 并自动跳过分隔拖拽手柄、全出血画布与折叠边缘），按真实渲染像素四边间距 < 4px 100% 抓现行。
 - 为什么临界 1~3px（p-0.5 / p-[3px]）依然会裁切：现代组件外置聚焦环常见 3px（或 2px 环 + 1~2px offset），在 125% / 150% DPI 缩放下亚像素向上取整，小于 4px 缓冲仍会被切掉边线。
 
 ### 开箱即用接入：@aidevlib/eslint-plugin-ui（静态 R1～R6）+ /audit（Playwright & 开发态运行时探针）
 ```tsx
-// 1) ESLint 9+ Flat Config（eslint.config.mjs，零运行时依赖，React / Vue 通用）
+// 1) ESLint 9+ Flat Config（eslint.config.mjs，@aidevlib/eslint-plugin-ui >= 0.1.1，零运行时依赖）
 import aidevlibUi from '@aidevlib/eslint-plugin-ui'
 
 export default [
-  // 必配防误报：排除 shadcn / 组件库生成的底层原语目录
-  { ignores: ['**/components/base/**', '**/components/ui/**'] },
+  // 必配防误报：排除 shadcn / 组件库及 monorepo（如 packages/ui/src/base/**）底层原语目录
+  { ignores: ['**/components/base/**', '**/components/ui/**', '**/ui/src/base/**'] },
   // 老项目渐进用 configs.legacy；新项目用 configs.recommended 或 configs.strict
   aidevlibUi.configs.recommended,
   {
@@ -71,15 +71,22 @@ export default [
     },
   },
 ]
+// 0.1.1 复合聚焦托管自动豁免（零误报）：外层含 focus-within:ring-* / has-[:focus] / data-slot="input-group"
+// 或显式标注 data-focus-ring-host / data-focus-ring-delegated 时，内层 ring-0 控件自动放行。
 
-// 2) 第 3 层兜底：Playwright 真实像素验收（无需手抄探针脚本！）
+// 2) 第 3 层兜底：Playwright 真实像素验收（0.1.1 自动跳过分隔拖拽手柄、全出血画布与折叠边缘）
 import { auditPageGeometry, formatAuditReport } from '@aidevlib/eslint-plugin-ui/audit'
-const violations = await page.evaluate(auditPageGeometry, { minBufferPx: 4 })
+const violations = await page.evaluate(auditPageGeometry, {
+  minBufferPx: 4,
+  ignoreSelectors: ['[data-custom-canvas]'],
+})
 expect(violations, formatAuditReport(violations)).toEqual([])
 
-// 3) 开发态 focusin 实时告警（按 Tab 即刻暴露任意跨文件黑盒裁切）
+// 3) 开发态 focusin 实时告警（支持 ignoreSelectors，按 Tab 即刻暴露跨文件黑盒裁切）
 import { installFocusClipWatcher } from '@aidevlib/eslint-plugin-ui/audit'
-if (import.meta.env.DEV) installFocusClipWatcher({ minBufferPx: 4 })
+if (import.meta.env.DEV) {
+  installFocusClipWatcher({ minBufferPx: 4, ignoreSelectors: ['[data-custom-canvas]'] })
+}
 ```
 
 ### 5 个关键防绕过与工程落地细节
@@ -90,10 +97,10 @@ if (import.meta.env.DEV) installFocusClipWatcher({ minBufferPx: 4 })
 - **5. 分段栏 .no-scrollbar 与桌面宽屏恢复 overflow: visible**: 给短分段栏套 overflow-x: auto + p-1 -m-1 保护聚焦环时，中文 inline-flex 在不同 DPR 下常因 0.5px 亚像素取整差触发 15px 幽灵横向灰滚条；必须在全局样式显式声明 .no-scrollbar 并在宽屏断点（sm:/lg:）恢复 overflow: visible; padding: 0; margin: 0。
 
 ### ESLint + 运行时 DOM 几何双护栏验收红线
-- **官方插件 @aidevlib/ui/no-clipped-focus-ring（R1～R6）全绿**: 安装零运行时依赖包 @aidevlib/eslint-plugin-ui，同时覆盖 React JSX 与 Vue SFC；将 base/ 或 components/ui/ 原语目录加入 ignores，并按宿主组件名通过 focusableComponents / paddedComponents 扩展白名单。
-- **运行时探针 @aidevlib/eslint-plugin-ui/audit 0 违规（minBufferPx = 4）**: 在 Playwright 中运行 page.evaluate(auditPageGeometry, { minBufferPx: 4 })（或开发态开启 installFocusClipWatcher()），确认跨多层组件封装后的所有可见可聚焦控件四边距最近裁切祖先严格 >= 4px，返回数组长度为 0。
+- **官方插件 @aidevlib/ui/no-clipped-focus-ring（R1～R6）全绿**: 安装零运行时依赖包 @aidevlib/eslint-plugin-ui（>= 0.1.1），覆盖 React JSX 与 Vue SFC；将 **/components/base/**、**/components/ui/**、**/ui/src/base/** 加入 ignores，按宿主组件名通过 focusableComponents / paddedComponents 扩展白名单，复合聚焦托管内层 ring-0 自动豁免。
+- **运行时探针 @aidevlib/eslint-plugin-ui/audit 0 违规（minBufferPx = 4）**: 在 Playwright 中运行 page.evaluate(auditPageGeometry, { minBufferPx: 4, ignoreSelectors: [...] })（或开发态开启 installFocusClipWatcher()），0.1.1 已自动跳过分隔拖拽手柄、全出血画布与折叠边缘，确认其余所有可见可聚焦控件四边严格 >= 4px。
 - **带可见边框容器零负外边距破坏 16px 参考线**: 排查全仓带可见 border 的卡片、输入组与面板，严禁同时出现 -m-1 / -mx-1 / -my-1；卡片与标题/表单左缘严格维持 16px 统一对齐。
-- **严禁通过 focus-visible:ring-0 或裸 outline-none 逃避检查**: Tab 键顺序遍历页面所有交互控件时，每个输入框、选择框、按钮与分段项必须呈现清晰完整的四边聚焦指示，不得用删环换取「看起来没被切」。
+- **严禁通过 focus-visible:ring-0 或裸 outline-none 逃避检查**: Tab 键顺序遍历页面所有交互控件时，每个输入框、选择框、按钮与分段项必须呈现清晰完整的四边聚焦指示（仅由外层 focus-within:ring-* / has-[:focus] / data-slot="input-group" / data-focus-ring-host / data-focus-ring-delegated 统一托管时允许内层 ring-0）。
 - **分段栏桌面宽屏零 15px 幽灵横向灰滚条**: 桌面端遍历页面所有 [role="tablist"] 父容器，严格满足 scrollHeight === clientHeight 且 scrollWidth <= clientWidth，无 15px 经典横向灰条残留。
 
 ## AGENTS.md 极简短规则（直接贴入项目规则文件）
@@ -102,7 +109,7 @@ if (import.meta.env.DEV) installFocusClipWatcher({ minBufferPx: 4 })
 - **WHEN**：overflow:hidden/auto/scroll 或黑盒滚条内含可聚焦控件。
 - **MUST**：按 3 档留 >=4px：Flex 锁高删 overflow-hidden 留 min-h-0；无框用 padding:4px;margin:-4px（分段栏配 .no-scrollbar 且宽屏 visible）；有边框改内留白 >=4px 或 focus-within 上提。
 - **NEVER**：有框容器加 -m-1、用 1~3px 凑数、删聚焦环规避、或短分段栏裸套 overflow-x:auto。
-- **LINT**：启用 `@aidevlib/eslint-plugin-ui` 规则 `@aidevlib/ui/no-clipped-focus-ring`（官方 @aidevlib/eslint-plugin-ui 内置规则覆盖 R1～R6（横/纵滚裁切、TabsContent/DialogBody/ScrollArea/el-scrollbar 漏留白、1~3px 临界值、删环规避、有框负 margin 及分段栏漏 .no-scrollbar）；跨文件黑盒由 @aidevlib/eslint-plugin-ui/audit 运行时探针 100% 兜底。）
+- **LINT**：启用 `@aidevlib/eslint-plugin-ui` 规则 `@aidevlib/ui/no-clipped-focus-ring`（官方 @aidevlib/eslint-plugin-ui（>= 0.1.1）内置规则覆盖 R1～R6，自动豁免由外层 focus-within:ring-* / has-[:focus] / data-slot="input-group" 或 data-focus-ring-host / data-focus-ring-delegated 托管的内层 ring-0 控件；跨文件黑盒由 /audit（支持 ignoreSelectors 并自动跳过分隔拖拽手柄、全出血画布与折叠边缘）100% 兜底。）
 ```
 
 ## 对话修复与三层防线沉淀指令（含硬停机闸门、@aidevlib/eslint-plugin-ui 与 /audit 探针）
@@ -133,18 +140,18 @@ if (import.meta.env.DEV) installFocusClipWatcher({ minBufferPx: 4 })
 
 ### 二、第 2 层硬防线：官方零依赖插件 `@aidevlib/eslint-plugin-ui`（`@aidevlib/ui/no-clipped-focus-ring` R1～R6）
 经用户确认后按项目包管理器安装 `@aidevlib/eslint-plugin-ui`（如 `pnpm add -D @aidevlib/eslint-plugin-ui`，Vue 项目另需确保具备 `vue-eslint-parser`），兼容 ESLint 9+ Flat Config（老项目先用 `aidevlibUi.configs.legacy` 渐进接入，新项目用 `configs.recommended` / `strict`）与 ESLint 8 `legacyConfigs`：
-- **实战防误报必配**：将 shadcn / 组件库生成的底层原语目录加入 ESLint `ignores`（如 `ignores: ['**/components/base/**', '**/components/ui/**']`），并按宿主自有组件名通过 rule `options` 扩展白名单（如 `focusableComponents: [...]`、`paddedComponents: { MyCard: 16 }`、`clipComponents: [...]`）。
+- **实战防误报必配**：将 shadcn / 组件库及 monorepo 底层原语目录加入 ESLint `ignores`（如 `ignores: ['**/components/base/**', '**/components/ui/**', '**/ui/src/base/**']`），并按宿主自有组件名通过 rule `options` 扩展白名单（如 `focusableComponents: [...]`、`paddedComponents: { MyCard: 16 }`、`clipComponents: [...]`）。
 - **R1（横向滚动与分段栏）**：拦截 `overflow-x-auto`/`overflow-x-scroll` 含可聚焦子控件缺纵轴 >= 4px 缓冲，以及分段栏横滚漏配 `.no-scrollbar`。
 - **R2（常规裁切与 `p-0` 覆写）**：拦截 `overflow-hidden`/`overflow-auto`/`overflow-y-auto`/`overflow-scroll` 含可聚焦控件缺四向 >= 4px 缓冲（含 `paddedComponents` 被 `p-0`/`pt-0` 显式覆写），并按有无可见边框输出差异化修复建议。
 - **R3（结构槽位断层）**：拦截 `TabsContent` 裁切、`DialogBody` 内再套零内边距 `overflow-hidden` 废掉外层留白，以及 `SheetBody`/`DrawerBody` 漏 `pt-1+`。
 - **R4（隐形黑盒滚条组件）**：对 `<ScrollArea>`/`<el-scrollbar>`/`<n-scrollbar>` 合并检查 `className`/`viewportClassName`/`contentClassName`，缓冲 < 4px 即报错。
-- **R5（临界留白与删环规避）**：拦截 `1px~3px` 临界值（如 `p-0.5`/`p-[3px]` 在 125%/150% DPI 下照切），同时严禁在可聚焦控件上写 `focus-visible:ring-0`/`focus:ring-0` 或无替代焦点的裸 `outline-none` 逃避检查。
+- **R5（临界留白与删环规避）**：拦截 `1px~3px` 临界值（如 `p-0.5`/`p-[3px]` 在 125%/150% DPI 下照切），同时严禁在可聚焦控件上写 `focus-visible:ring-0`/`focus:ring-0` 或无替代焦点的裸 `outline-none` 逃避检查（`0.1.1` 自动豁免由外层 `focus-within:ring-*` / `has-[:focus]` / `data-slot="input-group"` 或显式 `data-focus-ring-host` / `data-focus-ring-delegated` 托管的内层 `ring-0` 控件，零误报）。
 - **R6（带可见边框容器禁负外边距）**：拦截带可见边框（排除 `border-0`/`border-none`/`border-transparent`）的裁切容器同时出现 `-m-1`/`-mx-1`/`-my-1`。
 
 ### 三、第 3 层兜底：官方子导出 `@aidevlib/eslint-plugin-ui/audit`（抓最后 10%～15% 跨文件黑盒）
-- 静态 AST 负责编码期拦截约 80%～85% 同文件违例；跨多层组件封装的黑盒裁切，直接从 `@aidevlib/eslint-plugin-ui/audit` 引入自包含运行时探针，无需每次手抄脚本：
-  - **Playwright E2E 验收**：`import { auditPageGeometry, formatAuditReport } from '@aidevlib/eslint-plugin-ui/audit'`，调用 `const violations = await page.evaluate(auditPageGeometry, { minBufferPx: 4 })` 并断言 `violations` 为空；
-  - **开发态实时告警**：在开发环境挂载 `installFocusClipWatcher({ minBufferPx: 4 })`，按 Tab 聚焦即刻告警。
+- 静态 AST 负责编码期拦截约 80%～85% 同文件违例；跨多层组件封装的黑盒裁切，直接从 `@aidevlib/eslint-plugin-ui/audit` 引入自包含运行时探针（`0.1.1` 已自动跳过分隔拖拽手柄、全出血画布与折叠边缘，并支持 `ignoreSelectors` 精准降噪）：
+  - **Playwright E2E 验收**：`import { auditPageGeometry, formatAuditReport } from '@aidevlib/eslint-plugin-ui/audit'`，调用 `const violations = await page.evaluate(auditPageGeometry, { minBufferPx: 4, ignoreSelectors: [...] })` 并断言 `violations` 为空；
+  - **开发态实时告警**：在开发环境挂载 `installFocusClipWatcher({ minBufferPx: 4, ignoreSelectors: [...] })`，按 Tab 聚焦即刻告警。
 
 ### 四、实机验收红线
 - 全页面键盘 Tab 顺序遍历无任何聚焦环被上下左右切平；`auditPageGeometry({ minBufferPx: 4 })` 返回 0 条 `clipped-focus-ring` 违规。
@@ -156,11 +163,11 @@ if (import.meta.env.DEV) installFocusClipWatcher({ minBufferPx: 4 })
    - 先读取项目现有规则文件去重合并，**绝不覆盖原有内容**；仅合并下方 3 行 `WHEN / MUST / NEVER` 精简规则（按 Step 0 探测到的实际技术栈微调术语，**严禁**把停机闸门、提问流程或科普段落写入规则文件）。
 2. **接入官方零依赖 ESLint 插件 `@aidevlib/eslint-plugin-ui`（第 2 层硬防线 · React JSX & Vue SFC 通用）**：
    - 经用户确认后按项目包管理器安装（如 `pnpm add -D @aidevlib/eslint-plugin-ui`，Vue 项目另需确保具备 `vue-eslint-parser`）；兼容 ESLint 9+ Flat Config（老项目先用 `aidevlibUi.configs.legacy` 渐进迁移，新项目用 `configs.recommended` 或 `configs.strict`）与 ESLint 8 `legacyConfigs`。
-   - **防误报必配**：将 shadcn / 组件库生成的底层原语目录加入 ESLint `ignores`（如 `ignores: ['**/components/base/**', '**/components/ui/**']`），并按宿主自有组件名通过 rule `options` 扩展白名单（如 `focusableComponents: [...]`、`paddedComponents: { MyCard: 16 }`、`cardComponents`、`verticalFlexComponents`）；落地后执行一次 `lint` 自检确认零配置报错。
+   - **防误报必配**：将 shadcn / 组件库及 monorepo 底层原语目录加入 ESLint `ignores`（如 `ignores: ['**/components/base/**', '**/components/ui/**', '**/ui/src/base/**']`），并按宿主自有组件名通过 rule `options` 扩展白名单（如 `focusableComponents: [...]`、`paddedComponents: { MyCard: 16 }`、`cardComponents`、`verticalFlexComponents`）；落地后执行一次 `lint` 自检确认零配置报错。
    - 若项目尚未安装 ESLint，先向用户说明情况并询问：安装 ESLint 并接入 `@aidevlib/eslint-plugin-ui`，或直接采用下方运行时 `/audit` 探针验收。
-  - 对应官方规则 `@aidevlib/ui/no-clipped-focus-ring`：官方 @aidevlib/eslint-plugin-ui 内置规则覆盖 R1～R6（横/纵滚裁切、TabsContent/DialogBody/ScrollArea/el-scrollbar 漏留白、1~3px 临界值、删环规避、有框负 margin 及分段栏漏 .no-scrollbar）；跨文件黑盒由 @aidevlib/eslint-plugin-ui/audit 运行时探针 100% 兜底。（接入要点：安装官方零依赖包 @aidevlib/eslint-plugin-ui（老项目用 configs.legacy，新项目用 configs.recommended / strict；Vue 另需 vue-eslint-parser），将 **/components/base/** 与 **/components/ui/** 加入 ignores，按宿主组件扩展 focusableComponents / paddedComponents / clipComponents；并在 Playwright/开发态引入 @aidevlib/eslint-plugin-ui/audit（auditPageGeometry / installFocusClipWatcher）。）
+  - 对应官方规则 `@aidevlib/ui/no-clipped-focus-ring`：官方 @aidevlib/eslint-plugin-ui（>= 0.1.1）内置规则覆盖 R1～R6，自动豁免由外层 focus-within:ring-* / has-[:focus] / data-slot="input-group" 或 data-focus-ring-host / data-focus-ring-delegated 托管的内层 ring-0 控件；跨文件黑盒由 /audit（支持 ignoreSelectors 并自动跳过分隔拖拽手柄、全出血画布与折叠边缘）100% 兜底。（接入要点：安装官方零依赖包 @aidevlib/eslint-plugin-ui（>= 0.1.1，老项目用 configs.legacy，新项目用 configs.recommended / strict；Vue 另需 vue-eslint-parser），将 **/components/base/**、**/components/ui/**、**/ui/src/base/** 加入 ignores，按宿主组件扩展 focusableComponents / paddedComponents / clipComponents；并在 Playwright/开发态引入 @aidevlib/eslint-plugin-ui/audit（auditPageGeometry / installFocusClipWatcher，支持 ignoreSelectors）。）
 3. **接入官方运行时探针 `@aidevlib/eslint-plugin-ui/audit`（第 3 层真实像素兜底）**：
-   - 无需手抄脚本，可直接从 `@aidevlib/eslint-plugin-ui/audit` 引入 `auditPageGeometry`、`formatAuditReport`（Playwright `await page.evaluate(auditPageGeometry, { minBufferPx: 4 })`）或开发态 `installFocusClipWatcher({ minBufferPx: 4 })`，100% 兜底跨文件封装黑盒。
+   - 无需手抄脚本，可直接从 `@aidevlib/eslint-plugin-ui/audit` 引入 `auditPageGeometry`、`formatAuditReport`（Playwright `await page.evaluate(auditPageGeometry, { minBufferPx: 4, ignoreSelectors: [...] })`）或开发态 `installFocusClipWatcher({ minBufferPx: 4, ignoreSelectors: [...] })`（`0.1.1` 已自动跳过分隔拖拽手柄、全出血画布与折叠边缘），100% 兜底跨文件封装黑盒。
 
 #### 附：可直接合并进 `AGENTS.md` / `CLAUDE.md` 的极简规则模板
 ### 聚焦环防裁切（focus-ring-clip）

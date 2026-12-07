@@ -149,11 +149,11 @@
    - 先读取项目现有规则文件去重合并，**绝不覆盖原有内容**；仅合并下方 3 行 `WHEN / MUST / NEVER` 精简规则（按 Step 0 探测到的实际技术栈微调术语，**严禁**把停机闸门、提问流程或科普段落写入规则文件）。
 2. **接入官方零依赖 ESLint 插件 `@aidevlib/eslint-plugin-ui`（第 2 层硬防线 · React JSX & Vue SFC 通用）**：
    - 经用户确认后按项目包管理器安装（如 `pnpm add -D @aidevlib/eslint-plugin-ui`，Vue 项目另需确保具备 `vue-eslint-parser`）；兼容 ESLint 9+ Flat Config（老项目先用 `aidevlibUi.configs.legacy` 渐进迁移，新项目用 `configs.recommended` 或 `configs.strict`）与 ESLint 8 `legacyConfigs`。
-   - **防误报必配**：将 shadcn / 组件库生成的底层原语目录加入 ESLint `ignores`（如 `ignores: ['**/components/base/**', '**/components/ui/**']`），并按宿主自有组件名通过 rule `options` 扩展白名单（如 `focusableComponents: [...]`、`paddedComponents: { MyCard: 16 }`、`cardComponents`、`verticalFlexComponents`）；落地后执行一次 `lint` 自检确认零配置报错。
+   - **防误报必配**：将 shadcn / 组件库及 monorepo 底层原语目录加入 ESLint `ignores`（如 `ignores: ['**/components/base/**', '**/components/ui/**', '**/ui/src/base/**']`），并按宿主自有组件名通过 rule `options` 扩展白名单（如 `focusableComponents: [...]`、`paddedComponents: { MyCard: 16 }`、`cardComponents`、`verticalFlexComponents`）；落地后执行一次 `lint` 自检确认零配置报错。
    - 若项目尚未安装 ESLint，先向用户说明情况并询问：安装 ESLint 并接入 `@aidevlib/eslint-plugin-ui`，或直接采用下方运行时 `/audit` 探针验收。
   - 静态边界说明（可配合官方规则 `@aidevlib/ui/no-clipped-focus-ring`）：全局 *::-webkit-scrollbar 与无 @supports 隔离的 scrollbar-width 属纯 CSS 规则，由项目 Stylelint 规则补充拦截；横向分段栏漏 .no-scrollbar 幽灵滚条复用 @aidevlib/ui/no-clipped-focus-ring（R1）与 /audit 的 nested-scroller / horizontal-overflow 探针。（在项目 Stylelint 规则中拦截全局 *::-webkit-scrollbar 与未作用域化的 ::-webkit-scrollbar；同时接入 @aidevlib/eslint-plugin-ui 启用 @aidevlib/ui/no-clipped-focus-ring（R1 拦幽灵横滚条）与 @aidevlib/eslint-plugin-ui/audit（nested-scroller / horizontal-overflow）。）
 3. **接入官方运行时探针 `@aidevlib/eslint-plugin-ui/audit`（第 3 层真实像素兜底）**：
-   - 无需手抄脚本，可直接从 `@aidevlib/eslint-plugin-ui/audit` 引入 `auditPageGeometry`、`formatAuditReport`（Playwright `await page.evaluate(auditPageGeometry, { minBufferPx: 4 })`）或开发态 `installFocusClipWatcher({ minBufferPx: 4 })`，100% 兜底跨文件封装黑盒。
+   - 无需手抄脚本，可直接从 `@aidevlib/eslint-plugin-ui/audit` 引入 `auditPageGeometry`、`formatAuditReport`（Playwright `await page.evaluate(auditPageGeometry, { minBufferPx: 4, ignoreSelectors: [...] })`）或开发态 `installFocusClipWatcher({ minBufferPx: 4, ignoreSelectors: [...] })`（`0.1.1` 已自动跳过分隔拖拽手柄、全出血画布与折叠边缘），100% 兜底跨文件封装黑盒。
 
 #### 附：可直接合并进 `AGENTS.md` / `CLAUDE.md` 的极简规则模板
 ### 滚动条与容器隔离（scrollbar-craft）

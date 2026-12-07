@@ -57,7 +57,7 @@
 16. 在默认内置 flex-direction: column（如 Tailwind flex-col）的封装卡片/面板容器上排布横向工具条时，必须显式声明横向方向（direction="row"、flex-row、CSS flex-direction: row 或使用内部独立横向子容器），严禁仅写裸 flex / display: flex 导致主轴反转与 align-items: center 翻转为水平居中
 
 ### 第 3 层验收增强：直接接入 `@aidevlib/eslint-plugin-ui/audit` 运行时 DOM 几何探针
-- 除 `AGENTS.md` 软规则与官方零依赖静态插件 `@aidevlib/eslint-plugin-ui`（6 条 `@aidevlib/ui/*` 规则拦截 80%～85% 同文件违例，接入时将 `**/components/base/**`、`**/components/ui/**` 加入 `ignores` 并按宿主组件扩展 `options`）外，对跨多层封装的黑盒问题，无需手抄脚本，可直接从 **`@aidevlib/eslint-plugin-ui/audit`** 引入 `auditPageGeometry`、`formatAuditReport`（Playwright `await page.evaluate(auditPageGeometry, { minBufferPx: 4 })`）或开发态 `installFocusClipWatcher({ minBufferPx: 4 })`，按真实渲染像素（`getComputedStyle` / `getBoundingClientRect`）100% 核验以下 6 类硬指标：
+- 除 `AGENTS.md` 软规则与官方零依赖静态插件 `@aidevlib/eslint-plugin-ui`（6 条 `@aidevlib/ui/*` 规则拦截 80%～85% 同文件违例，接入时将 `**/components/base/**`、`**/components/ui/**`、`**/ui/src/base/**` 加入 `ignores` 并按宿主组件扩展 `options`）外，对跨多层封装的黑盒问题，无需手抄脚本，可直接从 **`@aidevlib/eslint-plugin-ui/audit`** 引入 `auditPageGeometry`、`formatAuditReport`（Playwright `await page.evaluate(auditPageGeometry, { minBufferPx: 4, ignoreSelectors: [...] })`）或开发态 `installFocusClipWatcher({ minBufferPx: 4, ignoreSelectors: [...] })`（`0.1.1` 已自动跳过分隔拖拽手柄、全出血画布与折叠边缘），按真实渲染像素（`getComputedStyle` / `getBoundingClientRect`）100% 核验以下 6 类硬指标：
   1. **`clipped-focus-ring`（聚焦环裁切）**：所有可见可聚焦控件距最近 `overflow !== "visible"` 祖先四边间距严格 `>= 4px`；
   2. **`nested-card`（嵌套卡片）**：实算样式呈卡片形态的元素嵌套深度 `<= 1`，且 `[role="dialog"]` 内无二次卡片套壳；
   3. **`selection-accent-bar`（选中竖条）**：`[aria-current]` / `[aria-selected="true"]` / `[data-active="true"]` 无 `>= 2px` 左侧指示竖条；
