@@ -1,6 +1,7 @@
 # 16px 统一内部参考线对齐
 
 - ID: `baseline-alignment`
+- 类型: 通用前端工程规范（建议全量接入）
 - 简称: 16px 参考线
 - 官网对照页: https://aidevlib.com/specs#baseline-alignment
 
@@ -34,7 +35,7 @@
 - **LINT**：配合 `@aidevlib/eslint-plugin-ui` 规则 `@aidevlib/ui/no-transition-all` 与 `@aidevlib/eslint-plugin-ui/audit` 运行时探针验收。
 ```
 
-## 对话修复与双向沉淀指令（含硬停机闸门与本地 ESLint 规则沉淀）
+## 对话修复与三层防线沉淀指令（含硬停机闸门、@aidevlib/eslint-plugin-ui 与 /audit 探针）
 ```markdown
 【AIDevLib 界面设计规范指令：16px 统一内部参考线对齐】（目标技术栈：自动识别项目技术栈）
 以下为针对「当前页面与核心交互模块（请替换为实际模块名）」的「16px 参考线」工程参考规范。请先只读调研当前仓库并给出适用性评估与具体落地候选清单，待用户确认后再动手实施：

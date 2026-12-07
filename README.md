@@ -19,7 +19,7 @@
 
 ```text
 .
-├── specs/                    # 10 项前端 UI 设计规范 + 16 项出码检查门 (pre-ship-gates.md) + index.json
+├── specs/                    # 8 项通用前端工程规范 + 2 套 B 端交互设计模式 + 16 项出码检查门 (pre-ship-gates.md) + index.json
 ├── motion/                   # 35 组交互动效物理参数与正反例 + 选型决策矩阵 (decision-matrix.md) + index.json
 ├── prompts/                  # 6 组模糊/精准提示词对照 + 26 条三维词典 (vocabulary.md) + index.json
 ├── skills/                   # 6 份开箱即用的 Agent SKILL.md 工程技能 + index.json

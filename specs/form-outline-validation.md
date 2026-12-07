@@ -1,6 +1,7 @@
-# 长表单目录导航与校验联动规范（Form Outline & Validation Triage）
+# 长表单目录导航与校验联动模式（Form Outline）
 
 - ID: `form-outline-validation`
+- 类型: B 端交互设计模式（按场景按需选用）
 - 简称: 长表单目录与校验
 - 官网对照页: https://aidevlib.com/specs#form-outline-validation
 
@@ -99,14 +100,14 @@ function focusFirstError(fieldEl: HTMLElement, reducedMotion: boolean) {
 
 ## AGENTS.md 极简短规则（直接贴入项目规则文件）
 ```markdown
-### 长表单目录与校验（form-outline-validation）
+### 长表单目录与校验（form-outline-validation · 按需交互模式）
 - **WHEN**：>=3 区块且 >=1.5× 视口的长表单。
 - **MUST**：双栏用滚区外横向吸顶目录，无侧栏宽屏用无框竖向目录；初进不标红、提交全量标红+滚至首错(顶留 28px)+focus({preventScroll:true})+480ms 滚锁。
 - **NEVER**：<=2 区块加目录、加左侧竖条/套卡、或遇首错 return。
 - **LINT**：配合 `@aidevlib/eslint-plugin-ui` 规则 `@aidevlib/ui/no-border-l-selection` 与 `@aidevlib/eslint-plugin-ui/audit` 运行时探针验收。
 ```
 
-## 对话修复与双向沉淀指令（含硬停机闸门与本地 ESLint 规则沉淀）
+## 对话修复与三层防线沉淀指令（含硬停机闸门、@aidevlib/eslint-plugin-ui 与 /audit 探针）
 ```markdown
 【AIDevLib 长表单目录导航与校验联动工程落地指令】（目标技术栈：自动识别项目技术栈）
 以下为针对「长表单录单页（如检测委托单、采购/销售单或复杂规则配置页）」的长表单目录导航与校验联动参考规范。请先只读扫描项目中的多区块长表单与现有表单库，输出候选页面与适用性评估，等用户确认试点表单与联动深度后再动手实施。
@@ -155,8 +156,8 @@ function focusFirstError(fieldEl: HTMLElement, reducedMotion: boolean) {
 
 ### Step 2 · 完成后三层防复发沉淀（AGENTS.md + @aidevlib/eslint-plugin-ui + /audit 运行时探针）
 完成用户确认范围的代码修改与自检后，**主动向用户询问是否同时落盘以下长期防线**（未经确认不自动写入或安装依赖）：
-1. **写入项目 `AGENTS.md` / `CLAUDE.md`（第 1 层软防线 · 仅写精简短规则）**：
-   - 先读取项目现有规则文件去重合并，**绝不覆盖原有内容**；仅合并下方 3 行 `WHEN / MUST / NEVER` 精简规则（按 Step 0 探测到的实际技术栈微调术语，**严禁**把停机闸门、提问流程或科普段落写入规则文件）。
+1. **按需写入项目 `AGENTS.md` / `CLAUDE.md`（第 1 层软防线 · 仅在需要复用同类交互范式时）**：
+   - **按需沉淀提醒**：本项属于按需选用的 B 端交互设计模式（并非所有页面强制），仅当用户希望后续同类复杂页面（如多任务对照或超长表单）沿用此交互范式时，再将下方精简模式摘要去重合并写入 `AGENTS.md` / `CLAUDE.md`（绝不覆盖原有内容，**严禁**写入停机闸门、提问流程或科普段落）。
 2. **接入官方零依赖 ESLint 插件 `@aidevlib/eslint-plugin-ui`（第 2 层硬防线 · React JSX & Vue SFC 通用）**：
    - 经用户确认后按项目包管理器安装（如 `pnpm add -D @aidevlib/eslint-plugin-ui`，Vue 项目另需确保具备 `vue-eslint-parser`）；兼容 ESLint 9+ Flat Config（老项目先用 `aidevlibUi.configs.legacy` 渐进迁移，新项目用 `configs.recommended` 或 `configs.strict`）与 ESLint 8 `legacyConfigs`。
    - **防误报必配**：将 shadcn / 组件库生成的底层原语目录加入 ESLint `ignores`（如 `ignores: ['**/components/base/**', '**/components/ui/**']`），并按宿主自有组件名通过 rule `options` 扩展白名单（如 `focusableComponents: [...]`、`paddedComponents: { MyCard: 16 }`、`cardComponents`、`verticalFlexComponents`）；落地后执行一次 `lint` 自检确认零配置报错。
@@ -166,7 +167,7 @@ function focusFirstError(fieldEl: HTMLElement, reducedMotion: boolean) {
    - 无需手抄脚本，可直接从 `@aidevlib/eslint-plugin-ui/audit` 引入 `auditPageGeometry`、`formatAuditReport`（Playwright `await page.evaluate(auditPageGeometry, { minBufferPx: 4 })`）或开发态 `installFocusClipWatcher({ minBufferPx: 4 })`，100% 兜底跨文件封装黑盒。
 
 #### 附：可直接合并进 `AGENTS.md` / `CLAUDE.md` 的极简规则模板
-### 长表单目录与校验（form-outline-validation）
+### 长表单目录与校验（form-outline-validation · 按需交互模式）
 - **WHEN**：>=3 区块且 >=1.5× 视口的长表单。
 - **MUST**：双栏用滚区外横向吸顶目录，无侧栏宽屏用无框竖向目录；初进不标红、提交全量标红+滚至首错(顶留 28px)+focus({preventScroll:true})+480ms 滚锁。
 - **NEVER**：<=2 区块加目录、加左侧竖条/套卡、或遇首错 return。

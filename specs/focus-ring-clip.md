@@ -1,6 +1,7 @@
 # 聚焦环防裁切规范（三层防护与 R1～R6）
 
 - ID: `focus-ring-clip`
+- 类型: 通用前端工程规范（建议全量接入）
 - 简称: 聚焦环防裁切
 - 官网对照页: https://aidevlib.com/specs#focus-ring-clip
 
@@ -104,7 +105,7 @@ if (import.meta.env.DEV) installFocusClipWatcher({ minBufferPx: 4 })
 - **LINT**：启用 `@aidevlib/eslint-plugin-ui` 规则 `@aidevlib/ui/no-clipped-focus-ring`（官方 @aidevlib/eslint-plugin-ui 内置规则覆盖 R1～R6（横/纵滚裁切、TabsContent/DialogBody/ScrollArea/el-scrollbar 漏留白、1~3px 临界值、删环规避、有框负 margin 及分段栏漏 .no-scrollbar）；跨文件黑盒由 @aidevlib/eslint-plugin-ui/audit 运行时探针 100% 兜底。）
 ```
 
-## 对话修复与双向沉淀指令（含硬停机闸门与本地 ESLint 规则沉淀）
+## 对话修复与三层防线沉淀指令（含硬停机闸门、@aidevlib/eslint-plugin-ui 与 /audit 探针）
 ```markdown
 【AIDevLib 聚焦环防裁切三层防护重构指令】（目标技术栈：自动识别项目技术栈）
 以下为针对「含 overflow 裁切/滚动的工具栏、分段栏、弹窗/抽屉正文与自定义滚动封装」的「聚焦环防裁切三层防护（3 档差异化解法 + @aidevlib/eslint-plugin-ui R1～R6 + /audit 运行时探针）」工程参考规范。请先只读扫描目标容器与现有 Lint 体系，输出真实候选清单并待用户确认范围后再动手修改。

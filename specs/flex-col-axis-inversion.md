@@ -1,6 +1,7 @@
 # 封装容器隐式纵向 Flex 防轴反转（Explicit Row Override）
 
 - ID: `flex-col-axis-inversion`
+- 类型: 通用前端工程规范（建议全量接入）
 - 简称: 隐式纵向 Flex 防轴反转
 - 官网对照页: https://aidevlib.com/specs#flex-col-axis-inversion
 
@@ -95,7 +96,7 @@
 - **LINT**：启用 `@aidevlib/eslint-plugin-ui` 规则 `@aidevlib/ui/explicit-row-axis`（静态精准拦截默认纵向 Flex 封装容器（默认 ['Card']，支持 verticalFlexComponents 扩展）写 justify-between/justify-around/justify-evenly 却漏写 flex-row 或 flex-col。）
 ```
 
-## 对话修复与双向沉淀指令（含硬停机闸门与本地 ESLint 规则沉淀）
+## 对话修复与三层防线沉淀指令（含硬停机闸门、@aidevlib/eslint-plugin-ui 与 /audit 探针）
 ```markdown
 【AIDevLib 封装容器隐式纵向 Flex 防轴反转工程规范指令】（目标技术栈：自动识别项目技术栈）
 以下为针对「含默认纵向 Flex 的封装卡片/面板容器、横向工具条与快捷入口栏」的「封装容器隐式纵向 Flex 防轴反转」排查与修复参考规范。请先只读扫描公共纵向 Flex 容器与疑似轴反转调用点，列出具体文件清单并经用户确认修复粒度后再修改代码。

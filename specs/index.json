@@ -1,9 +1,12 @@
 {
   "count": 10,
+  "coreRuleCount": 8,
+  "patternCount": 2,
   "preShipGatesCount": 16,
   "items": [
     {
       "id": "anti-nesting",
+      "kind": "rule",
       "title": "反嵌套容器与扁平高密度布局",
       "shortTitle": "反嵌套容器",
       "summary": "容器最多一层，弹窗与卡片内部改用间距阶梯、字阶、1px 分隔线或无框无圆角淡底色分层，绝不卡片套卡片。",
@@ -11,6 +14,7 @@
     },
     {
       "id": "selection-state",
+      "kind": "rule",
       "title": "侧栏与列表选中态规范",
       "shortTitle": "选中态规范",
       "summary": "侧栏、目录树、列表选中项统一使用无边框圆角浅色填充，严禁添加左侧彩色竖条或外圈描边。",
@@ -18,6 +22,7 @@
     },
     {
       "id": "dynamic-stability",
+      "kind": "rule",
       "title": "动态内容区防抖动与异步反馈分层",
       "shortTitle": "动态防抖动",
       "summary": "防抖动的根基是容器定高而非硬留跨分类旧数据：命中缓存或 <150ms 零延迟瞬切，同构筛选保留旧行配顶部 1.5px 流动细线，异构分类冷加载超 150ms 原地展示等高骨架行。",
@@ -25,6 +30,7 @@
     },
     {
       "id": "baseline-alignment",
+      "kind": "rule",
       "title": "16px 统一内部参考线对齐",
       "shortTitle": "16px 参考线",
       "summary": "对齐卡片内部标题、正文、表单左缘与表格首列在同一条 16px 参考线上，而不是只把外框对齐。",
@@ -32,6 +38,7 @@
     },
     {
       "id": "focus-ring-clip",
+      "kind": "rule",
       "title": "聚焦环防裁切规范（三层防护与 R1～R6）",
       "shortTitle": "聚焦环防裁切",
       "summary": "现代输入框与按钮的 2~3px 外置聚焦环（box-shadow / outline-offset / ring）画在边框外侧，置于 overflow: hidden/auto/scroll 容器内必须按「删多余裁切 / 无框 p-1 -m-1 / 有框内留白或 focus-within 上提」三档差异化留出 >= 4px 缓冲，并以「AGENTS.md + @aidevlib/eslint-plugin-ui（R1～R6）+ @aidevlib/eslint-plugin-ui/audit 运行时探针」三层防护彻底消除裁切。",
@@ -39,6 +46,7 @@
     },
     {
       "id": "dialog-architecture",
+      "kind": "rule",
       "title": "弹窗（Dialog）尺寸与三段式结构规范",
       "shortTitle": "弹窗尺寸与结构",
       "summary": "统一 sm / md / lg / xl 四档宽高令牌与 Header + 唯一滚动区 Body + Footer 三段式 Flex 结构（兼容 React Dialog/Modal 与 Vue el-dialog/n-modal），彻底消除外层滚动右缝、浮层截断、短表单多余滚动条与顶部聚焦环被切。",
@@ -46,6 +54,7 @@
     },
     {
       "id": "scrollbar-craft",
+      "kind": "rule",
       "title": "滚动条样式与容器边界隔离规范",
       "shortTitle": "滚动条与容器隔离",
       "summary": "建立跨框架全悬浮 0px 占位滚动条体系：根页面按精细指针隐藏原生经典白轨并配轻量悬浮指示条（保留 100% 原生 window 滚动），弹窗与侧栏优先复用项目已有悬浮滚动容器（Radix ScrollArea / Element Plus el-scrollbar / Naive UI n-scrollbar），虚拟列表与粘性表格按需挂局部 .dx-scrollbar。",
@@ -53,20 +62,23 @@
     },
     {
       "id": "tabless-pindock-nav",
-      "title": "现代 B 端无页签导航与多任务对照架构（Pin-Dock + 左右分屏）",
+      "kind": "pattern",
+      "title": "现代 B 端无页签多任务对照模式（Pin-Dock + 左右分屏）",
       "shortTitle": "无页签与多任务对照",
       "summary": "现代 B 端彻底淘汰顶部历史多页签栏，围绕「详情页收起查看」「左右分屏对照填写」「脏表单自动钉缩防丢」与「⌘K 最近访问 + 洁净 URL」四大高频场景，解耦低频历史回看与高频多任务对照，实现 0px 顶栏损耗、跨框架保活与窄屏自动降级。",
       "file": "specs/tabless-pindock-nav.md"
     },
     {
       "id": "form-outline-validation",
-      "title": "长表单目录导航与校验联动规范（Form Outline & Validation Triage）",
+      "kind": "pattern",
+      "title": "长表单目录导航与校验联动模式（Form Outline）",
       "shortTitle": "长表单目录与校验",
       "summary": "为区块数 ≥ 3 且高度 ≥ 1.5× 视口的长表单提供自适应双形态目录（双栏录单用页头下横向吸顶条 0px 挤压；无侧栏单主卡 7~12 区块宽屏用无框竖向目录），并建立「初进不标红 → 失焦轻提示 → 提交一次全量标红 + 首错平滑定位聚焦 + N 处待补连续清零」的校验闭环。",
       "file": "specs/form-outline-validation.md"
     },
     {
       "id": "flex-col-axis-inversion",
+      "kind": "rule",
       "title": "封装容器隐式纵向 Flex 防轴反转（Explicit Row Override）",
       "shortTitle": "隐式纵向 Flex 防轴反转",
       "summary": "在默认内置 flex-direction: column 的二次封装卡片/面板容器（如各类 Card、InsetPanel、el-card/a-card 自定义壳或含 flex-col 的通用块）上排布横向工具条时，仅写 display: flex（或裸 flex）无法清除原有纵向主轴，导致主轴仍纵向、justify-content: space-between 失效且 align-items: center 翻转为水平居中。",

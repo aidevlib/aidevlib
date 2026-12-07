@@ -1,6 +1,7 @@
 # 侧栏与列表选中态规范
 
 - ID: `selection-state`
+- 类型: 通用前端工程规范（建议全量接入）
 - 简称: 选中态规范
 - 官网对照页: https://aidevlib.com/specs#selection-state
 
@@ -34,7 +35,7 @@
 - **LINT**：启用 `@aidevlib/eslint-plugin-ui` 规则 `@aidevlib/ui/no-border-l-selection`（静态拦截带 aria-selected/aria-current/data-active/data-selected 的导航、目录树与列表项左侧竖条（border-l-2/border-l-[2px]/before:w-[2px]）及常态外描边 ring-1。）
 ```
 
-## 对话修复与双向沉淀指令（含硬停机闸门与本地 ESLint 规则沉淀）
+## 对话修复与三层防线沉淀指令（含硬停机闸门、@aidevlib/eslint-plugin-ui 与 /audit 探针）
 ```markdown
 【AIDevLib 界面设计规范指令：侧栏与列表选中态规范】（目标技术栈：自动识别项目技术栈）
 以下为针对「当前页面与核心交互模块（请替换为实际模块名）」的「选中态规范」工程参考规范。请先只读调研当前仓库并给出适用性评估与具体落地候选清单，待用户确认后再动手实施：

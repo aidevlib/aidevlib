@@ -1,6 +1,7 @@
 # 弹窗（Dialog）尺寸与三段式结构规范
 
 - ID: `dialog-architecture`
+- 类型: 通用前端工程规范（建议全量接入）
 - 简称: 弹窗尺寸与结构
 - 官网对照页: https://aidevlib.com/specs#dialog-architecture
 
@@ -94,7 +95,7 @@
 - **LINT**：启用 `@aidevlib/eslint-plugin-ui` 规则 `@aidevlib/ui/dialog-token-only`（静态拦截弹窗/抽屉外壳（DialogContent / SheetContent / el-dialog / a-modal）手写宽高与 overflow-*（含 overflow-hidden），以及原生 <form> 直接包裹头/正/尾。）
 ```
 
-## 对话修复与双向沉淀指令（含硬停机闸门与本地 ESLint 规则沉淀）
+## 对话修复与三层防线沉淀指令（含硬停机闸门、@aidevlib/eslint-plugin-ui 与 /audit 探针）
 ```markdown
 【AIDevLib 弹窗（Dialog / Modal）尺寸与三段式结构工程重构指令】（目标技术栈：自动识别项目技术栈）
 以下为针对「当前项目的弹窗基础组件与业务弹窗（覆盖 React / Vue / 原生封装）」的弹窗尺寸令牌与三段式 Flex 结构参考规范（解决宽高碎片化、外层滚动右缝、浮层截断、短表单多余滚条与聚焦环裁切）。请先只读扫描现有弹窗基座与候选业务弹窗，向用户确认改造粒度后再按需实施。

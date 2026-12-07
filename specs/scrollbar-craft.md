@@ -1,6 +1,7 @@
 # 滚动条样式与容器边界隔离规范
 
 - ID: `scrollbar-craft`
+- 类型: 通用前端工程规范（建议全量接入）
 - 简称: 滚动条与容器隔离
 - 官网对照页: https://aidevlib.com/specs#scrollbar-craft
 
@@ -96,7 +97,7 @@
 - **LINT**：配合 `@aidevlib/eslint-plugin-ui` 规则 `@aidevlib/ui/no-clipped-focus-ring` 与 `@aidevlib/eslint-plugin-ui/audit` 运行时探针验收。
 ```
 
-## 对话修复与双向沉淀指令（含硬停机闸门与本地 ESLint 规则沉淀）
+## 对话修复与三层防线沉淀指令（含硬停机闸门、@aidevlib/eslint-plugin-ui 与 /audit 探针）
 ```markdown
 【AIDevLib 全悬浮 0px 占位滚动条与容器边界隔离工程重构指令】（目标技术栈：自动识别项目技术栈）
 以下为针对「当前项目的全局页面滚动条、弹窗正文与侧栏/表格滚动容器」的全悬浮 0px 占位滚动条与容器边界隔离参考规范。请先只读扫描全局样式与滚动容器，输出分层适用性评估并经用户确认治理范围后再动手修改。

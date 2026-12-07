@@ -1,6 +1,7 @@
 # 动态内容区防抖动与异步反馈分层
 
 - ID: `dynamic-stability`
+- 类型: 通用前端工程规范（建议全量接入）
 - 简称: 动态防抖动
 - 官网对照页: https://aidevlib.com/specs#dynamic-stability
 
@@ -84,7 +85,7 @@ async function loadFilteredList(filter: string, signal: AbortSignal) {
 - **LINT**：配合 `@aidevlib/eslint-plugin-ui` 规则 `@aidevlib/ui/no-transition-all` 与 `@aidevlib/eslint-plugin-ui/audit` 运行时探针验收。
 ```
 
-## 对话修复与双向沉淀指令（含硬停机闸门与本地 ESLint 规则沉淀）
+## 对话修复与三层防线沉淀指令（含硬停机闸门、@aidevlib/eslint-plugin-ui 与 /audit 探针）
 ```markdown
 【AIDevLib 动态内容区防抖动与异步反馈分层工程指令】（目标技术栈：自动识别项目技术栈）
 以下为针对「含 Tab 切换、筛选或异步列表的弹窗与工作区面板」的异步切换与列表加载参考规范（将「容器定高防抖动」与「是否保留旧数据」解耦，按缓存、同构、异构与竞态四层响应）。请先执行只读调研与确认协议，待用户选定试点页面与场景后再动手实施。
