@@ -1,8 +1,8 @@
 {
-  "count": 10,
-  "coreRuleCount": 8,
+  "count": 11,
+  "coreRuleCount": 9,
   "patternCount": 2,
-  "preShipGatesCount": 16,
+  "preShipGatesCount": 17,
   "items": [
     {
       "id": "anti-nesting",
@@ -83,6 +83,14 @@
       "shortTitle": "隐式纵向 Flex 防轴反转",
       "summary": "在默认内置 flex-direction: column 的二次封装卡片/面板容器（如各类 Card、InsetPanel、el-card/a-card 自定义壳或含 flex-col 的通用块）上排布横向工具条时，仅写 display: flex（或裸 flex）无法清除原有纵向主轴，导致主轴仍纵向、justify-content: space-between 失效且 align-items: center 翻转为水平居中。",
       "file": "specs/flex-col-axis-inversion.md"
+    },
+    {
+      "id": "sticky-column-shadow",
+      "kind": "rule",
+      "title": "横向滚动表格固定列阴影与层级防穿透规范",
+      "shortTitle": "表格固定列阴影",
+      "summary": "横向滚动表格启用 position: sticky 首列/操作列时，必须配不透明实底色、同步行悬停底色、四档 z-index 分层（普通格 0 < 固定列 10 < 吸顶表头 20 < 交叉角 30），并仅在对应方向存在可滚余量时通过 12px 伪元素渐变投射边缘阴影（停靠起点/终点时阴影 opacity: 0 完全消隐）。",
+      "file": "specs/sticky-column-shadow.md"
     }
   ]
 }
