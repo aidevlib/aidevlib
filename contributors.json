@@ -1,7 +1,7 @@
 {
   "repo": "aidevlib/aidevlib",
-  "updatedAt": "2026-12-09",
-  "totalMergedIssues": 1,
+  "updatedAt": "2026-12-10",
+  "totalMergedIssues": 0,
   "contributors": [
     {
       "github": "aidevlib",
@@ -10,24 +10,7 @@
       "contributions": 77,
       "highlight": "开源沉淀 10 项 UI 规范、35 组动效参数、26 条提示词词典与 6 份 Agent Skills",
       "kind": "spec"
-    },
-    {
-      "github": "daxiangme",
-      "name": "daxiang",
-      "role": "社区贡献者 · UI 设计规范",
-      "contributions": 1,
-      "highlight": "横向滚动表格固定列阴影与层级防穿透规范",
-      "issueNumber": 1,
-      "kind": "spec"
     }
   ],
-  "entryContributors": {
-    "sticky-column-shadow": [
-      {
-        "github": "daxiangme",
-        "issueNumber": 1,
-        "note": "新增横向滚动表格固定列阴影与层级防穿透规范"
-      }
-    ]
-  }
+  "entryContributors": {}
 }

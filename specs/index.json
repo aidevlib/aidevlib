@@ -85,12 +85,12 @@
       "file": "specs/flex-col-axis-inversion.md"
     },
     {
-      "id": "sticky-column-shadow",
+      "id": "loading-states",
       "kind": "rule",
-      "title": "横向滚动表格固定列阴影与层级防穿透规范",
-      "shortTitle": "表格固定列阴影",
-      "summary": "横向滚动表格启用 position: sticky 首列/操作列时，必须配不透明实底色、同步行悬停底色、四档 z-index 分层（普通格 0 < 固定列 10 < 吸顶表头 20 < 交叉角 30），并仅在对应方向存在可滚余量时通过 12px 伪元素渐变投射边缘阴影（停靠起点/终点时阴影 opacity: 0 完全消隐）。",
-      "file": "specs/sticky-column-shadow.md"
+      "title": "全场景网络加载态与非阻塞占位规范",
+      "shortTitle": "全场景加载态",
+      "summary": "任何经过网络请求的内容都处于不可控延迟中：首帧（0ms）必须落位与真实几何一致的轻度结构占位（杜绝高度塌陷与 CLS 跳动），动效与提示随耗时渐进；整页详情页、弹窗抽屉、独立区块与表单静态字段严格非阻塞渲染，远程下拉/搜索/联动仅做控件级定高占位与单字段重试，并通过显式五态杜绝首帧空态闪现。",
+      "file": "specs/loading-states.md"
     }
   ]
 }

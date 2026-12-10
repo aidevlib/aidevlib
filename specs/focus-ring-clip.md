@@ -8,7 +8,7 @@
 ## 规范摘要
 现代输入框与按钮的 2~3px 外置聚焦环（box-shadow / outline-offset / ring）画在边框外侧，置于 overflow: hidden/auto/scroll 容器内必须按「删多余裁切 / 无框 p-1 -m-1 / 有框内留白或 focus-within 上提」三档差异化留出 >= 4px 缓冲，并以「AGENTS.md + @aidevlib/eslint-plugin-ui（R1～R6）+ @aidevlib/eslint-plugin-ui/audit 运行时探针」三层防护彻底消除裁切。
 
-## 正反方案对比
+## 方案对比
 - **遵循规范**: 按容器形态三档解法（仅 Flex 锁高度删多余 overflow-hidden 只留 min-h-0；无可见边框用 p-1 -m-1 抵消；带可见边框严禁 -m-1，改用内部留白 >= 4px 或 focus-within 上提），叠加官方 @aidevlib/eslint-plugin-ui（R1～R6）与 /audit 运行时 DOM 几何探针兜底。
 - **常见反例**: 给横向工具栏加 overflow-x: auto 漏留纵轴缓冲、在 ScrollArea / el-scrollbar 黑盒内贴边放输入框、给带 1px 边框卡片乱加 -m-1 撑歪 16px 参考线、或用 focus-visible:ring-0 删掉聚焦环规避检查。
 - **工程原因**: CSS 规范中只要设置 overflow-x: auto，overflow-y 会被浏览器隐式转为 auto，导致横向工具栏内的输入框聚焦环上下被切平；而给带可见边框的卡片或面板盲目套 -m-1 虽救了聚焦环，却会把外框往外撑歪 4px 破坏全站 16px 参考线；同时 1~3px 临界留白（如 p-0.5 / p-[3px]）在 125%/150% DPI 缩放下仍会裁切，分段栏裸套 overflow-x: auto 更会因中文 inline-flex 亚像素取整差凭空触发 15px 幽灵横向灰滚条。单靠口头规范或静态 AST 只能覆盖 80%～85% 的同文件问题，必须结合「AGENTS.md 软规则 + @aidevlib/eslint-plugin-ui（R1～R6）+ @aidevlib/eslint-plugin-ui/audit 运行时探针」三层纵深才能把跨文件封装黑盒全部抓现行。

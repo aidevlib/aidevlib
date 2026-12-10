@@ -8,7 +8,7 @@
 ## 规范摘要
 建立跨框架全悬浮 0px 占位滚动条体系：根页面按精细指针隐藏原生经典白轨并配轻量悬浮指示条（保留 100% 原生 window 滚动），弹窗与侧栏优先复用项目已有悬浮滚动容器（Radix ScrollArea / Element Plus el-scrollbar / Naive UI n-scrollbar），虚拟列表与粘性表格按需挂局部 .dx-scrollbar。
 
-## 正反方案对比
+## 方案对比
 - **遵循规范**: 根页面 @media (any-pointer: fine) 隐藏原生白轨 + 轻量 fixed 悬浮滚动条（0px 占位、900ms 自动淡出）；局部区优先用宿主组件库悬浮滚动原语（ScrollArea / el-scrollbar / n-scrollbar）；原生表与虚拟列表挂作用域 .dx-scrollbar + @supports 隔离 Firefox。
 - **常见反例**: 删掉样式赌系统默认（Windows、外接鼠标 macOS 与 WebView 退回 15px 丑白轨切开顶栏），或写全局 *::-webkit-scrollbar 永久扣出 10px 右槽，或用外层 sticky 滚动切开页脚并嵌套双滚轨。
 - **工程原因**: 在 Windows、外接鼠标的 macOS 以及桌面端 WebView 中，系统默认会画一条 15px 宽的白底硬边框滚动槽直接切穿吸顶导航与通栏深色块；若改写全局 *::-webkit-scrollbar 又会强行夺走 10px 布局宽度。唯有“隐藏根原生经典轨 + 挂载 0px 悬浮指示条 + 局部悬浮滚动原语或作用域 .dx-scrollbar”才能全平台实现零占位且不切通栏的现代体验。

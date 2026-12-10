@@ -8,7 +8,7 @@
 ## 规范摘要
 统一 sm / md / lg / xl 四档宽高令牌与 Header + 唯一滚动区 Body + Footer 三段式 Flex 结构（兼容 React Dialog/Modal 与 Vue el-dialog/n-modal），彻底消除外层滚动右缝、浮层截断、短表单多余滚动条与顶部聚焦环被切。
 
-## 正反方案对比
+## 方案对比
 - **遵循规范**: 仅选 size 与 height 令牌；外壳禁加 overflow: hidden，Body 为唯一 flex: 1 1 auto; min-height: 0 滚动区并留 4px 顶部聚焦缓冲，页脚不透明通栏贴底。
 - **常见反例**: 业务侧手写 width: 520px; max-height: 80vh; overflow: hidden 或外层单容器 overflow-y: auto 配 sticky 页眉页脚，导致右缝错位、下拉截断与聚焦环切平。
 - **工程原因**: 一旦允许业务页面自由手写弹窗宽高和外层滚动，不仅全站视觉尺度失控，还会集中诱发 4 类线上顽疾：外层滚动条槽位挤歪页脚与关闭按钮、overflow: hidden 截断内嵌下拉菜单与日期选择器、首行输入框聚焦环被顶边切平、以及短表单被迫出现多余滚动条。

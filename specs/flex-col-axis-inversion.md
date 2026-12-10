@@ -8,7 +8,7 @@
 ## 规范摘要
 在默认内置 flex-direction: column 的二次封装卡片/面板容器（如各类 Card、InsetPanel、el-card/a-card 自定义壳或含 flex-col 的通用块）上排布横向工具条时，仅写 display: flex（或裸 flex）无法清除原有纵向主轴，导致主轴仍纵向、justify-content: space-between 失效且 align-items: center 翻转为水平居中。
 
-## 正反方案对比
+## 方案对比
 - **遵循规范**: 调用层显式声明 flex-direction: row（Tailwind 写 flex-row / direction="row"；CSS Modules/SCSS 显式写 flex-direction: row；或内嵌独立横向子容器）；组件设计层优先提供 direction?: "col" | "row" 属性消除隐式方向污染。
 - **常见反例**: 沿用原生 <div> 惯性，在自带 flex-direction: column 的封装容器上只写 display: flex + align-items: center + justify-content: space-between（或裸 flex items-center justify-between），导致左右横向工具条崩塌成「上下两行 + 悬空水平居中」，连分隔竖线 | 都掉到第二行左侧。
 - **工程原因**: 这是 React / Vue + Tailwind / CSS Modules / UI 库项目中极易让人类前端与 AI 同时踩坑的“静默排版陷阱”：原生 <div> 写 display: flex 默认是横向（row），但多数二次封装卡片与面板原语为默认纵向堆叠内部区块，写死了 flex-direction: column（或 Tailwind flex-col）。在 Tailwind 中，tailwind-merge 按属性组去重，display 组的 flex 永远不会覆盖 flex-direction 组的 flex-col；在 CSS Modules / Scoped CSS 中，只覆写 display: flex 同样不会重置已声明的 flex-direction: column。主轴与交叉轴瞬间互换 90° 后，justify-between 落到纵向失效，items-center 翻转为“水平居中”，把上下两行吸到容器正中央。
